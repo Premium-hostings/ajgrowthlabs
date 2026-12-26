@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AJ Growth Labs | Product, growth and operations consulting</title>
 <meta name="claude:search" content="Website of AJ Growth Labs, a solo consultancy run by Aman Jain in Delhi, India. It helps startups and growth-stage teams with subscription monetization, referral growth, AI support automation, dashboards and operations. Visitors read the services, compare three starter packages with prices, browse featured sample work such as a Google Sheets dashboard and a product case study, then email to book an intro call. Similar to a freelance product and growth consultant site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235cc7d0'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%23101a2e'%3EAJ%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Product, growth and operations consulting for startups in India and worldwide. Monetization, referral growth, AI support automation and dashboards.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AJ Growth Labs","description":"Product, growth and operations consulting for startups and growth-stage companies.","url":"https://ajgrowthlabs.in","email":"aman@ajgrowthlabs.in","founder":{"@type":"Person","name":"Aman Jain"},"areaServed":["India","Worldwide"],"address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"}}</script>
@@ -89,10 +90,10 @@ button.btn.s{background:transparent}
 .tog{display:inline-flex;border:1px solid var(--border);border-radius:30px;padding:3px;background:var(--surface);margin-bottom:26px}
 .tog button{border:0;background:transparent;color:var(--muted);font:600 14px Inter,Arial,sans-serif;padding:8px 18px;border-radius:24px;cursor:pointer}
 .tog button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-#pkGrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.pk{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
-.pk.f{border:2px solid var(--accent)}
-.pk .ty{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:6px}
+#pkGrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding-top:18px}
+.pk{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.pk.f{border:2px solid var(--accent);background:var(--soft);box-shadow:0 10px 26px rgba(14,124,134,.2)}
+.pk .ty{position:absolute;top:-16px;left:22px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;line-height:1;padding:8px 16px;border-radius:20px;box-shadow:0 3px 8px rgba(0,0,0,.22);letter-spacing:.2px}
 .pk h3{font-size:22px}
 .pk .bs{color:var(--muted);font-size:14.5px;margin:4px 0 16px}
 .pk .pr{font-family:"Space Grotesk",Arial,sans-serif;font-size:34px;font-weight:700;line-height:1}
@@ -106,19 +107,45 @@ button.btn.s{background:transparent}
 .cta .btn{margin:6px 5px}
 .fc:hover .go{text-decoration:underline}
 .ta{fill:var(--accent)}.ts{fill:var(--surface);stroke:var(--border)}.tl{fill:var(--border)}
-@media (max-width:780px){.heroGrid,.about{grid-template-columns:1fr}.rec{grid-template-columns:1fr;gap:4px}.btn.s{margin:12px 0 0}.nav a.lk{display:none}}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hbtns .btn{margin:0}
+@media (max-width:780px){.heroGrid,.about{grid-template-columns:1fr}.rec{grid-template-columns:1fr;gap:4px}
+.nav{flex-wrap:wrap;gap:8px;padding:14px 0 4px}
+.nav>div{width:100%;display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding:4px 0 8px}
+.nav a.lk{margin-left:0;font-size:14.5px}
+.heroGrid{gap:18px;padding:16px 0 40px}
+.hero h1{font-size:clamp(30px,8.6vw,40px)}
+.hero p.sub{font-size:16.5px;margin:14px 0 22px}
+.hbtns{display:grid;grid-template-columns:1fr;gap:12px}
+.hbtns .btn{width:100%;text-align:center}
+.pills{margin-top:20px;gap:8px}
+.pills span{font-size:13px;padding:4px 11px}
+.loop{max-width:250px}
+section{padding:44px 0}
+section h2{margin-bottom:10px}
+.lead{margin-bottom:22px}
+.grid{gap:14px}
+.svc,.pk{padding:20px}
+.rec{padding:16px 0}
+.step::before{margin-bottom:8px}
+.tog{margin-bottom:20px}
+.cta .acts{flex-direction:column;gap:12px}
+.cta .acts .btn{width:100%;margin:0;text-align:center}
+.cta p{margin-bottom:22px}
+footer{padding:22px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="hero">
 <div class="wrap">
-<nav class="nav" aria-label="Main"><a class="logo" href="#top">AJ Growth Labs</a><div><a class="lk" href="#services">Services</a><a class="lk" href="#process">How I work</a><a class="lk" href="#packages">Packages</a><a class="lk" href="#featured">Featured work</a><a class="lk" href="#record">Track record</a><a class="lk" href="#contact">Contact</a></div></nav>
+<nav class="nav" aria-label="Main"><a class="logo" href="#top" aria-label="AJ Growth Labs, home"><svg class="mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5cc7d0"/><path d="M20 7a13 13 0 1 1-12.4 9" fill="none" stroke="#101a2e" stroke-width="3" stroke-linecap="round"/><circle cx="7.6" cy="16" r="2.6" fill="#101a2e"/><text x="20" y="25" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="12.5" fill="#101a2e">AJ</text></svg><span>AJ Growth Labs</span></a><div><a class="lk" href="#services">Services</a><a class="lk" href="#process">How I work</a><a class="lk" href="#packages">Packages</a><a class="lk" href="#featured">Featured work</a><a class="lk" href="#record">Track record</a><a class="lk" href="#contact">Contact</a></div></nav>
 <div class="heroGrid" id="top">
 <div>
 <h1>Growth you can measure, systems that keep running</h1>
 <p class="sub">I help startups and growth-stage teams in India and worldwide fix monetization, automate support and operations, and build the dashboards that run the business. Hands-on work, not slide decks.</p>
-<a class="btn p" href="#contact" data-evt="cta_book_call">Book a free intro call</a><a class="btn s" href="#services">See services</a>
+<div class="hbtns"><a class="btn p" href="#contact" data-evt="cta_book_call">Book a free intro call</a><a class="btn s" href="#services">See services</a></div>
 <div class="pills"><span>IIT Kanpur, Department Rank 1</span><span>11+ years in operations, product and growth</span><span>ISO 9001 Lead Auditor</span></div>
 </div>
 <svg class="loop" viewBox="0 0 360 360" role="img" aria-label="Growth loop: acquire, activate, monetize, retain, refer">
