@@ -62,6 +62,8 @@ footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
 .fc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--text)}
 .fc .th{background:var(--soft);padding:14px 16px;border-bottom:1px solid var(--border)}
 .fc .th svg{display:block;width:100%;height:auto}
+.fc .th.ph{padding:0;background:var(--soft)}
+.fc .th.ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
 .fc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
 .fc .ty{font-size:14px;font-weight:600;color:var(--accent)}
 .fc h3{font-size:19px}
@@ -233,8 +235,8 @@ footer{padding:22px 0}}
 /* ADD A NEW PROJECT: copy one block below, paste it after the last one, change the text and link, and keep the comma between blocks.
    type is "sheet" or "doc" and only picks the small picture on the card. */
 const PROJECTS=[
-{type:"sheet",label:"Google Sheets dashboard",title:"Consumer app growth, monetization and support automation dashboard",text:"A founder cockpit tracking active users, recurring revenue, paid conversion, referral K-factor and support auto-resolution, with month and region filters. Includes raw data tabs and an Apps Script architecture tab. Built on dummy data.",url:"https://docs.google.com/spreadsheets/d/1mWuhL1r7Qsh0DB4ZCZHpG5JGu-mzJakTWrSUeG2wcgE/edit?gid=0#gid=0",cta:"Open the dashboard",tags:["Dashboards","Apps Script","Monetization"]},
-{type:"doc",label:"Product case study",title:"Automating high-volume customer support and reducing ticket latency",text:"A first-principles product and data design for self-serve resolution, rule-based triage and cost-to-serve optimization in high-scale consumer apps.",url:"https://docs.google.com/document/d/1tnw-J3Q_hHXhddYM4ZMHNzq2iQgMPzdaCClqoI_95uE/edit?tab=t.0#heading=h.l34qiojtbg29",cta:"Read the case study",tags:["Support automation","Product design","Data architecture"]}
+{type:"sheet",image:"images/dashboard-thumb.jpg",alt:"Preview of the growth and monetization dashboard in Google Sheets",label:"Google Sheets dashboard",title:"Consumer app growth, monetization and support automation dashboard",text:"A founder cockpit tracking active users, recurring revenue, paid conversion, referral K-factor and support auto-resolution, with month and region filters. Includes raw data tabs and an Apps Script architecture tab. Built on dummy data.",url:"https://docs.google.com/spreadsheets/d/1mWuhL1r7Qsh0DB4ZCZHpG5JGu-mzJakTWrSUeG2wcgE/edit?gid=0#gid=0",cta:"Open the dashboard",tags:["Dashboards","Apps Script","Monetization"]},
+{type:"doc",image:"images/case-study-thumb.jpg",alt:"First page of the support automation case study",label:"Product case study",title:"Automating high-volume customer support and reducing ticket latency",text:"A first-principles product and data design for self-serve resolution, rule-based triage and cost-to-serve optimization in high-scale consumer apps.",url:"https://docs.google.com/document/d/1tnw-J3Q_hHXhddYM4ZMHNzq2iQgMPzdaCClqoI_95uE/edit?tab=t.0#heading=h.l34qiojtbg29",cta:"Read the case study",tags:["Support automation","Product design","Data architecture"]}
 ];
 const THUMB={
 sheet:'<svg viewBox="0 0 300 110" role="img" aria-label="Dashboard preview"><g><rect class="ts" x="0" y="0" width="68" height="36" rx="5"/><rect class="ts" x="77" y="0" width="68" height="36" rx="5"/><rect class="ts" x="155" y="0" width="68" height="36" rx="5"/><rect class="ts" x="232" y="0" width="68" height="36" rx="5"/><rect class="ta" x="8" y="10" width="34" height="7" rx="3"/><rect class="tl" x="8" y="22" width="48" height="5" rx="2"/><rect class="ta" x="85" y="10" width="40" height="7" rx="3"/><rect class="tl" x="85" y="22" width="44" height="5" rx="2"/><rect class="ta" x="163" y="10" width="28" height="7" rx="3"/><rect class="tl" x="163" y="22" width="50" height="5" rx="2"/><rect class="ta" x="240" y="10" width="36" height="7" rx="3"/><rect class="tl" x="240" y="22" width="46" height="5" rx="2"/></g><g class="ta"><rect x="10" y="84" width="26" height="20" rx="3"/><rect x="52" y="74" width="26" height="30" rx="3"/><rect x="94" y="66" width="26" height="38" rx="3"/><rect x="136" y="56" width="26" height="48" rx="3"/><rect x="178" y="46" width="26" height="58" rx="3"/><rect x="220" y="50" width="26" height="54" rx="3"/><rect x="262" y="42" width="26" height="62" rx="3"/></g></svg>',
@@ -242,7 +244,10 @@ doc:'<svg viewBox="0 0 300 110" role="img" aria-label="Case study preview"><rect
 const grid=document.getElementById("featGrid");
 PROJECTS.forEach(function(p){
   const a=document.createElement("a");a.className="fc";a.href=p.url;a.target="_blank";a.rel="noopener";
-  const th=document.createElement("div");th.className="th";th.innerHTML=THUMB[p.type]||THUMB.doc;a.appendChild(th);
+  const th=document.createElement("div");th.className="th";
+  function fallback(){th.className="th";th.innerHTML=THUMB[p.type]||THUMB.doc;}
+  if(p.image){th.className="th ph";const im=document.createElement("img");im.src=p.image;im.alt=p.alt||p.title;im.loading="lazy";im.width=1200;im.height=675;im.onerror=fallback;th.appendChild(im);}else{fallback();}
+  a.appendChild(th);
   const bd=document.createElement("div");bd.className="bd";
   const mk=function(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e;};
   bd.appendChild(mk("div","ty",p.label));bd.appendChild(mk("h3","",p.title));bd.appendChild(mk("p","",p.text));
