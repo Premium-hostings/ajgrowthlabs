@@ -242,16 +242,23 @@ PROJECTS.forEach(function(p){
 </script>
 <script>
 /* GOOGLE ANALYTICS: replace G-XXXXXXXXXX with your GA4 Measurement ID (looks like G-ABC123XYZ9). It only runs when the page is hosted on your own domain. */
-const GA_ID="G-XXXXXXXXXX";
+const GA_ID="G-WTMV77V2DV";
+const GTM_ID=""; /* Optional Tag Manager container ID. Keep it empty while GA_ID is set, so visits are not counted twice. */
 (function(){
   var on=/^G-[A-Z0-9]{6,}$/.test(GA_ID)&&GA_ID!=="G-XXXXXXXXXX";
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
-  function track(n,p){if(on)gtag("event",n,p||{});}window.track=track;
+  var gtm=/^GTM-[A-Z0-9]+$/.test(GTM_ID);
+  if(gtm){
+    dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+    var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtm.js?id="+GTM_ID;document.head.appendChild(gs);
+  }
+  if(on||gtm){var fn=document.createElement("div");fn.textContent="This site uses Google Analytics to count visits.";document.querySelector("footer").appendChild(fn);}
+  function track(n,p){if(on){gtag("event",n,p||{});}if(gtm){var o={event:n};for(var k in (p||{})){o[k]=p[k];}dataLayer.push(o);}}window.track=track;
   if(on){
     var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
     gtag("js",new Date());gtag("config",GA_ID,{anonymize_ip:true});
-    var n=document.createElement("div");n.textContent="This site uses Google Analytics to count visits.";document.querySelector("footer").appendChild(n);
+    
   }
   document.addEventListener("click",function(e){
     var a=e.target.closest("a,button");if(!a)return;
