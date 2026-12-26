@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AJ Growth Labs | Product, growth and operations consulting</title>
-<meta name="claude:search" content="Website of AJ Growth Labs, a solo consultancy run by Aman Jain in Delhi, India. It helps startups and growth-stage teams with subscription monetization, referral growth, AI support automation, dashboards and operations. Visitors read the services, browse featured sample work such as a Google Sheets dashboard and a product case study, then email to book an intro call. Similar to a freelance product and growth consultant site.">
+<meta name="claude:search" content="Website of AJ Growth Labs, a solo consultancy run by Aman Jain in Delhi, India. It helps startups and growth-stage teams with subscription monetization, referral growth, AI support automation, dashboards and operations. Visitors read the services, compare three starter packages with prices, browse featured sample work such as a Google Sheets dashboard and a product case study, then email to book an intro call. Similar to a freelance product and growth consultant site.">
 <meta name="description" content="Product, growth and operations consulting for startups in India and worldwide. Monetization, referral growth, AI support automation and dashboards.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AJ Growth Labs","description":"Product, growth and operations consulting for startups and growth-stage companies.","url":"https://ajgrowthlabs.in","email":"aman@ajgrowthlabs.in","founder":{"@type":"Person","name":"Aman Jain"},"areaServed":["India","Worldwide"],"address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"}}</script>
@@ -69,6 +69,41 @@ footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
 .fc .tg span{background:var(--soft);color:var(--text);border-radius:14px;padding:2px 10px;font-size:13px}
 .fc .go{margin-top:auto;padding-top:6px;font-weight:600;color:var(--accent)}
 .fc:hover{border-color:var(--accent)}
+.mail{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:clamp(20px,4vw,28px);color:#fff;margin:0 0 20px;word-break:break-all}
+button.btn{border:0;cursor:pointer;font-family:inherit}
+button.btn.s{background:transparent}
+.cta .btn.s:hover{background:rgba(92,199,208,.16);color:#fff}
+.cta .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta .acts .btn{margin:0}
+.cta .more{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.cta .more a{color:#c9d3e3;font-weight:500;font-size:15px}
+.cta .more a:hover{color:#fff}
+.dlg{border:1px solid var(--border);border-radius:12px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--surface);color:var(--text)}
+.dlg::backdrop{background:rgba(5,10,20,.65)}
+.dlg label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+.dlg input,.dlg textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.dlg input:focus-visible,.dlg textarea:focus-visible{outline:3px solid #f2b84b;outline-offset:1px}
+.dlg .btn.s{color:var(--text);border-color:var(--border);margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.dlg select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.tog{display:inline-flex;border:1px solid var(--border);border-radius:30px;padding:3px;background:var(--surface);margin-bottom:26px}
+.tog button{border:0;background:transparent;color:var(--muted);font:600 14px Inter,Arial,sans-serif;padding:8px 18px;border-radius:24px;cursor:pointer}
+.tog button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+#pkGrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.pk{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.pk.f{border:2px solid var(--accent)}
+.pk .ty{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:6px}
+.pk h3{font-size:22px}
+.pk .bs{color:var(--muted);font-size:14.5px;margin:4px 0 16px}
+.pk .pr{font-family:"Space Grotesk",Arial,sans-serif;font-size:34px;font-weight:700;line-height:1}
+.pk .pr small{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:500;color:var(--muted)}
+.pk .tm{color:var(--muted);font-size:14.5px;margin:8px 0 14px}
+.pk ul{margin:0 0 12px;padding-left:18px;font-size:14.5px}
+.pk li{margin-bottom:5px}
+.pk .no{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.pk .go2{margin-top:auto;padding-top:16px}
+.pk .go2 .btn{width:100%;margin:0}
+.cta .btn{margin:6px 5px}
 .fc:hover .go{text-decoration:underline}
 .ta{fill:var(--accent)}.ts{fill:var(--surface);stroke:var(--border)}.tl{fill:var(--border)}
 @media (max-width:780px){.heroGrid,.about{grid-template-columns:1fr}.rec{grid-template-columns:1fr;gap:4px}.btn.s{margin:12px 0 0}.nav a.lk{display:none}}
@@ -78,12 +113,12 @@ footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
 <body>
 <header class="hero">
 <div class="wrap">
-<nav class="nav" aria-label="Main"><a class="logo" href="#top">AJ Growth Labs</a><div><a class="lk" href="#services">Services</a><a class="lk" href="#process">How I work</a><a class="lk" href="#featured">Featured work</a><a class="lk" href="#record">Track record</a><a class="lk" href="#contact">Contact</a></div></nav>
+<nav class="nav" aria-label="Main"><a class="logo" href="#top">AJ Growth Labs</a><div><a class="lk" href="#services">Services</a><a class="lk" href="#process">How I work</a><a class="lk" href="#packages">Packages</a><a class="lk" href="#featured">Featured work</a><a class="lk" href="#record">Track record</a><a class="lk" href="#contact">Contact</a></div></nav>
 <div class="heroGrid" id="top">
 <div>
 <h1>Growth you can measure, systems that keep running</h1>
 <p class="sub">I help startups and growth-stage teams in India and worldwide fix monetization, automate support and operations, and build the dashboards that run the business. Hands-on work, not slide decks.</p>
-<a class="btn p" href="mailto:aman@ajgrowthlabs.in?subject=Intro%20call%20with%20AJ%20Growth%20Labs">Book a free intro call</a><a class="btn s" href="#services">See services</a>
+<a class="btn p" href="#contact" data-evt="cta_book_call">Book a free intro call</a><a class="btn s" href="#services">See services</a>
 <div class="pills"><span>IIT Kanpur, Department Rank 1</span><span>11+ years in operations, product and growth</span><span>ISO 9001 Lead Auditor</span></div>
 </div>
 <svg class="loop" viewBox="0 0 360 360" role="img" aria-label="Growth loop: acquire, activate, monetize, retain, refer">
@@ -126,7 +161,14 @@ footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
 </div>
 </div></section>
 
-<section id="featured"><div class="wrap">
+<section id="packages"><div class="wrap">
+<h2>Packages and pricing</h2>
+<p class="lead">Clear starting points so you know the budget before we talk. The final quote depends on scope, and prices exclude taxes.</p>
+<div class="tog" id="cur" role="group" aria-label="Currency"><button type="button" data-c="inr" aria-pressed="false">India (INR)</button><button type="button" data-c="usd" aria-pressed="false">Global (USD)</button></div>
+<div class="grid" id="pkGrid"></div>
+</div></section>
+
+<section id="featured" class="alt"><div class="wrap">
 <h2>Featured work</h2>
 <p class="lead">Sample projects built with dummy data to show how I think and build. Nothing here comes from a client or an employer.</p>
 <div class="grid" id="featGrid"></div>
@@ -156,9 +198,25 @@ footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
 <section class="cta" id="contact"><div class="wrap">
 <h2>Let’s talk about your numbers</h2>
 <p>Send a short note about your business and your biggest growth or operations problem. I reply to every message personally.</p>
-<a class="btn p" href="mailto:aman@ajgrowthlabs.in?subject=Intro%20call%20with%20AJ%20Growth%20Labs">Email aman@ajgrowthlabs.in</a><a class="btn s" href="https://www.linkedin.com/in/aman-jain-a8b91046/">Connect on LinkedIn</a>
+<div class="mail" id="mailTxt">aman@ajgrowthlabs.in</div><div class="acts"><button class="btn p" id="openForm" type="button" data-evt="query_open">Submit your query</button><button class="btn s" id="copyBtn" type="button">Copy email</button><a class="btn s" href="https://www.linkedin.com/in/aman-jain-a8b91046/">Connect on LinkedIn</a></div>
+
+<div id="copyMsg" role="status" aria-live="polite" style="min-height:24px;margin-top:10px;color:#c9d3e3;font-size:14px"></div>
 </div></section>
 </main>
+<dialog id="qDlg" class="dlg" aria-labelledby="qTitle">
+<form id="qForm" novalidate style="padding:24px">
+<h2 id="qTitle" style="font-size:24px;margin-bottom:6px">Submit your query</h2>
+<p style="margin:0;color:var(--muted);font-size:15px">Tell me about your business and the problem you want to solve. You will get a confirmation email, and I will reply personally. Your details are used only to reply to you.</p>
+<label for="qname">Your name</label><input id="qname" name="qname" autocomplete="name" required>
+<label for="qemail">Your email</label><input id="qemail" name="qemail" type="email" autocomplete="email" required>
+<label for="qcompany">Company or website (optional)</label><input id="qcompany" name="qcompany" autocomplete="organization">
+<label for="qpkg">Package you are interested in</label><select id="qpkg" name="qpkg"><option>Not sure yet</option><option>Diagnostic Sprint</option><option>Build Project</option><option>Monthly Advisory</option></select>
+<label for="qmsg">Your query</label><textarea id="qmsg" name="qmsg" rows="5" required></textarea>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+<div id="qStatus" role="status" aria-live="polite" style="min-height:22px;margin-top:12px;font-size:14px;color:var(--muted)"></div>
+<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="btn p" id="qSend" type="submit">Send query</button><button class="btn s" id="qCancel" type="button">Cancel</button></div>
+</form>
+</dialog>
 <footer>© 2026 AJ Growth Labs. Based in Delhi, India. Working with clients worldwide.</footer>
 <script>
 /* ADD A NEW PROJECT: copy one block below, paste it after the last one, change the text and link, and keep the comma between blocks.
@@ -181,6 +239,90 @@ PROJECTS.forEach(function(p){
   bd.appendChild(mk("div","go",p.cta+" (opens in a new tab)"));
   a.appendChild(bd);grid.appendChild(a);
 });
+</script>
+<script>
+/* GOOGLE ANALYTICS: replace G-XXXXXXXXXX with your GA4 Measurement ID (looks like G-ABC123XYZ9). It only runs when the page is hosted on your own domain. */
+const GA_ID="G-XXXXXXXXXX";
+(function(){
+  var on=/^G-[A-Z0-9]{6,}$/.test(GA_ID)&&GA_ID!=="G-XXXXXXXXXX";
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  function track(n,p){if(on)gtag("event",n,p||{});}window.track=track;
+  if(on){
+    var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+    gtag("js",new Date());gtag("config",GA_ID,{anonymize_ip:true});
+    var n=document.createElement("div");n.textContent="This site uses Google Analytics to count visits.";document.querySelector("footer").appendChild(n);
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a,button");if(!a)return;
+    var ev=a.getAttribute("data-evt");
+    if(ev){track(ev);return;}
+    if(a.classList.contains("fc")){track("project_click",{project:a.querySelector("h3").textContent});}
+    else if(a.href&&a.href.indexOf("mailto:")===0){track("email_click");}
+    else if(a.href&&a.href.indexOf("linkedin.com")>-1){track("linkedin_click");}
+  });
+  var cb=document.getElementById("copyBtn"),msg=document.getElementById("copyMsg"),em="aman@ajgrowthlabs.in";
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("mailTxt"));var s=window.getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Address selected. Press Ctrl+C or Cmd+C to copy.";}
+  cb.addEventListener("click",function(){
+    track("email_copy");
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(em).then(function(){msg.textContent="Email address copied.";},sel);}else{sel();}
+  });
+})();
+</script>
+<script>
+/* QUERY FORM (free EmailJS account at emailjs.com): paste your four values below. Works when the page is hosted on your own domain. */
+const EJS={publicKey:"YOUR_PUBLIC_KEY",serviceId:"YOUR_SERVICE_ID",ownerTemplate:"YOUR_OWNER_TEMPLATE_ID",replyTemplate:"YOUR_REPLY_TEMPLATE_ID"};
+(function(){
+  var dlg=document.getElementById("qDlg"),form=document.getElementById("qForm"),st=document.getElementById("qStatus"),send=document.getElementById("qSend");
+  document.getElementById("openForm").addEventListener("click",function(){st.textContent="";if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute("open","");}});
+  document.getElementById("qCancel").addEventListener("click",function(){dlg.close();});
+  function call(tpl,params){return fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service_id:EJS.serviceId,template_id:tpl,user_id:EJS.publicKey,template_params:params})}).then(function(r){if(!r.ok){throw new Error("send failed");}});}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(form.elements.hp.value){return;}
+    var d={name:form.elements.qname.value.trim(),email:form.elements.qemail.value.trim(),company:form.elements.qcompany.value.trim(),message:form.elements.qmsg.value.trim()};
+    if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message){st.textContent="Please add your name, a valid email address and your query.";return;}
+    if(/^YOUR_/.test(EJS.publicKey)){st.textContent="The form is not connected yet. Please close this window, copy my email address and write to me directly.";return;}
+    send.disabled=true;st.textContent="Sending...";
+    var p={from_name:d.name,from_email:d.email,to_email:d.email,reply_to:d.email,company:d.company||"Not given",package:form.elements.qpkg.value,message:d.message};
+    call(EJS.ownerTemplate,p).then(function(){return call(EJS.replyTemplate,p).catch(function(){});}).then(function(){
+      st.textContent="Thank you. Your query has been sent, and a confirmation is on its way to your inbox.";form.reset();if(window.track){window.track("query_submitted");}
+    }).catch(function(){
+      st.textContent="Sorry, your query could not be sent. Please copy my email address and write to me directly.";
+    }).then(function(){send.disabled=false;});
+  });
+})();
+</script>
+<script>
+/* PACKAGES: edit prices and wording here. inr and usd are the starting prices; per is added after the price. */
+const PACKAGES=[
+{name:"Diagnostic Sprint",best:"For founders who know something is leaking but not what.",inr:"75,000",usd:"1,500",per:"",time:"1–2 weeks, about 20 hours",inc:["Review of your funnel, support or operations data","Written findings report","Prioritised 90-day plan","60-minute walkthrough call"],exc:"Not included: implementation.",need:"You provide: data access and one stakeholder interview.",flag:"A good first step"},
+{name:"Build Project",best:"For teams that want one specific thing built.",inr:"2,50,000",usd:"4,500",per:"",time:"3–6 weeks, about 70 hours",inc:["One defined deliverable: a KPI dashboard with Sheets and Apps Script automation, or a support automation design","Documentation and a handover session","Two revision rounds"],exc:"Not included: features beyond the agreed scope, ongoing hosting.",need:"You provide: a named owner and access to your tools."},
+{name:"Monthly Advisory",best:"For teams that want ongoing senior guidance.",inr:"45,000",usd:"1,200",per:" a month",time:"Minimum 3 months, about 12 hours a month",inc:["Weekly 1-hour call","Async questions between calls","Review of metrics, roadmaps and experiments","Monthly summary"],exc:"Not included: hands-on building (can be added as a Build Project).",need:"You provide: a regular call slot."}
+];
+(function(){
+  var cur=/Calcutta|Kolkata/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"")?"inr":"usd";
+  var host=document.getElementById("pkGrid"),btns=document.querySelectorAll("#cur button");
+  function mk(t,c,x){var e=document.createElement(t);if(c){e.className=c;}if(x!==undefined){e.textContent=x;}return e;}
+  function render(){
+    host.textContent="";
+    PACKAGES.forEach(function(p){
+      var c=mk("div","pk"+(p.flag?" f":""));
+      if(p.flag){c.appendChild(mk("div","ty",p.flag));}
+      c.appendChild(mk("h3","",p.name));c.appendChild(mk("div","bs",p.best));
+      var pr=mk("div","pr");pr.appendChild(mk("small","","from "));pr.appendChild(document.createTextNode((cur==="inr"?"\u20B9"+p.inr:"$"+p.usd)));pr.appendChild(mk("small","",p.per));c.appendChild(pr);
+      c.appendChild(mk("div","tm",p.time));
+      var ul=mk("ul");p.inc.forEach(function(i){ul.appendChild(mk("li","",i));});c.appendChild(ul);
+      c.appendChild(mk("p","no",p.exc));c.appendChild(mk("p","no",p.need));
+      var w=mk("div","go2"),b=mk("button","btn p","Ask about this package");b.type="button";
+      b.addEventListener("click",function(){document.getElementById("qpkg").value=p.name;if(window.track){window.track("package_click",{package:p.name});}document.getElementById("openForm").click();});
+      w.appendChild(b);c.appendChild(w);host.appendChild(c);
+    });
+    btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-c")===cur));});
+  }
+  btns.forEach(function(b){b.addEventListener("click",function(){cur=b.getAttribute("data-c");render();});});
+  render();
+})();
 </script>
 </body>
 </html>
