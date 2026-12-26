@@ -103,6 +103,9 @@ button.btn.s{background:transparent}
 .cta .alt2{margin-top:18px;color:#c9d3e3;font-size:14.5px}
 .cta .alt2 a{color:#fff;text-decoration:underline}
 .pk .go2 a.btn{display:block;text-align:center}
+.pk .fb{font-size:13px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.5}
+.pk .fb a{color:var(--accent);text-decoration:underline;font-weight:600}
+.pk .fb .cm{margin-top:6px;color:var(--text);font-weight:600;word-break:break-all}
 .hbtns{display:flex;gap:12px;flex-wrap:wrap}
 .hbtns .btn{margin:0}
 @media (max-width:780px){.heroGrid,.about{grid-template-columns:1fr}.rec{grid-template-columns:1fr;gap:4px}
@@ -221,7 +224,7 @@ footer{padding:22px 0}}
 <h2>Let’s talk about your numbers</h2>
 <p>Send a short note about your business and your biggest growth or operations problem. I reply to every message personally.</p>
 <div class="mail" id="mailTxt">aman@ajgrowthlabs.in</div><div class="acts"><a class="btn p" id="sendMail" href="mailto:aman@ajgrowthlabs.in?subject=Enquiry%20from%20AJ%20Growth%20Labs%20website" data-evt="email_send">Send email</a><button class="btn s" id="copyBtn" type="button">Copy email</button><a class="btn s" href="https://www.linkedin.com/in/aman-jain-a8b91046/">Connect on LinkedIn</a></div>
-<div class="alt2">Email app not opening? <a id="gmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=aman@ajgrowthlabs.in" target="_blank" rel="noopener">Write in Gmail</a> or copy the address above.</div>
+<div class="alt2">Email app not opening? <a id="gmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=aman@ajgrowthlabs.in" target="_blank" rel="noopener">Write in Gmail</a>, <a id="outlookLink" href="https://outlook.live.com/mail/0/deeplink/compose?to=aman@ajgrowthlabs.in" target="_blank" rel="noopener">write in Outlook</a> or copy the address above.</div>
 <div id="copyMsg" role="status" aria-live="polite" style="min-height:24px;margin-top:10px;color:#c9d3e3;font-size:14px"></div>
 </div></section>
 </main>
@@ -291,6 +294,15 @@ function mSub(pkg){return pkg?"Package enquiry: "+pkg:"Enquiry from AJ Growth La
 function mBody(label){var L=["Hi Aman,","","I found AJ Growth Labs through your website and would like to talk.",""];if(label){L.push("Package: "+label,"");}L.push("Name:","Company / website:","What I need help with:","Biggest problem right now:","Budget range (optional):","Preferred timeline:","","Thanks,");return L.join("\r\n");}
 function mailto(pkg,label){return "mailto:"+TO+"?subject="+encodeURIComponent(mSub(pkg))+"&body="+encodeURIComponent(mBody(label));}
 function gmailUrl(pkg,label){return "https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(TO)+"&su="+encodeURIComponent(mSub(pkg))+"&body="+encodeURIComponent(mBody(label));}
+function outlookUrl(pkg,label){return "https://outlook.live.com/mail/0/deeplink/compose?to="+encodeURIComponent(TO)+"&subject="+encodeURIComponent(mSub(pkg))+"&body="+encodeURIComponent(mBody(label));}
+function copyAddr(host){
+  var m=host.querySelector(".cm");if(!m){m=document.createElement("div");m.className="cm";m.setAttribute("role","status");host.appendChild(m);}
+  function ok(){m.textContent="Copied: "+TO;}
+  function manual(){m.textContent="Please copy this address: "+TO;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TO).then(ok,manual);}else{manual();}
+  if(window.track){window.track("email_copy");}
+}
+document.getElementById("outlookLink").href=outlookUrl();
 document.getElementById("sendMail").href=mailto();
 document.getElementById("gmailLink").href=gmailUrl();
 </script>
@@ -318,7 +330,14 @@ const PACKAGES=[
       var w=mk("div","go2"),b=mk("a","btn p","Ask about this package"),lbl=p.name+" (from "+(cur==="inr"?"\u20B9"+p.inr:"$"+p.usd)+p.per+")";
       b.href=mailto(p.name,lbl);
       b.addEventListener("click",function(){if(window.track){window.track("package_click",{package:p.name});}});
-      w.appendChild(b);c.appendChild(w);host.appendChild(c);
+      w.appendChild(b);
+      var fb=mk("div","fb","No email app? ");
+      var g=mk("a","","Gmail");g.href=gmailUrl(p.name,lbl);g.target="_blank";g.rel="noopener";
+      var o=mk("a","","Outlook");o.href=outlookUrl(p.name,lbl);o.target="_blank";o.rel="noopener";
+      var cp=mk("a","","copy address");cp.href="#contact";
+      cp.addEventListener("click",function(e){e.preventDefault();copyAddr(fb);});
+      fb.appendChild(g);fb.appendChild(document.createTextNode(", "));fb.appendChild(o);fb.appendChild(document.createTextNode(" or "));fb.appendChild(cp);
+      w.appendChild(fb);c.appendChild(w);host.appendChild(c);
     });
     btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-c")===cur));});
   }
