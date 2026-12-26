@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tandoor Tales (sample website)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#9a3412;--p2:#1c1917;--bg:#1c1917;--tx:#f5ede4;--card:#292524;--mu:#c9b8a6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,Arial,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.15}
+.demo{background:#101a2e;color:#e8ecf4;text-align:center;font-size:14px;padding:10px 14px}
+.demo a{color:#7fd3da;font-weight:600}
+.w{max-width:900px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:54px 0 48px}
+.hero h1{font-size:clamp(32px,6vw,52px)}
+.hero p{max-width:520px;font-size:18px;margin:14px 0 24px;opacity:.96}
+.b{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;margin:0 10px 10px 0;background:#fff;color:var(--p2)}
+.b.o{background:transparent;border:2px solid #fff;color:#fff}
+section{padding:40px 0}
+h2{font-size:28px;margin-bottom:18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.c{background:var(--card);border-radius:12px;padding:18px;border:1px solid rgba(128,128,128,.2)}
+.c h3{font-size:18px;margin-bottom:4px}
+.c p{margin:0;color:var(--mu);font-size:15px}
+.m{list-style:none;margin:0;padding:0}
+.m li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(128,128,128,.35)}
+.m small{display:block;color:var(--mu)}
+.m b{color:var(--p);white-space:nowrap}
+footer{padding:26px 0;text-align:center;color:var(--mu);font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo">Sample website made by AJ Growth Labs. Not a real business. <a href="https://wa.me/918960440328?text=Hi%20Aman%2C%20I%20saw%20the%20restaurant%20sample%20and%20want%20a%20website%20like%20this%20for%20my%20restaurant." target="_blank" rel="noopener">Get one for your shop</a> &nbsp;|&nbsp; <a href="../">All samples</a></div>
+<header class="hero"><div class="w">
+<h1>Tandoor Tales</h1><p>Smoky tandoor classics and family recipes, served fresh every night.</p>
+<a class="b" href="#menu">View the menu</a><a class="b o" href="#visit">Book a table</a>
+</div></header>
+<main>
+<section><div class="w"><div class="g"><div class="c"><h3>Dine-in and takeaway</h3><p>Comfortable seating for families and groups.</p></div><div class="c"><h3>Book a table</h3><p>Reserve on WhatsApp in a few taps.</p></div><div class="c"><h3>Party orders</h3><p>Platters and catering for celebrations.</p></div></div></div></section>
+<section id="menu" style="padding-top:0"><div class="w"><h2>From our kitchen</h2><ul class="m"><li><span>Paneer Tikka<small>Tandoor-grilled, mint chutney</small></span><b>₹260</b></li><li><span>Butter Chicken<small>Creamy tomato gravy</small></span><b>₹340</b></li><li><span>Dal Makhani<small>Slow-cooked overnight</small></span><b>₹240</b></li><li><span>Garlic Naan<small>Fresh from the tandoor</small></span><b>₹60</b></li><li><span>Gulab Jamun with Ice Cream<small>House dessert</small></span><b>₹140</b></li></ul></div></section>
+<section id="visit" style="padding-top:0"><div class="w"><h2>Visit us</h2><div class="g"><div class="c"><h3>Timings</h3><p>Every day, 12 noon to 11 pm</p></div><div class="c"><h3>Address</h3><p>Food Street, Sample City (made-up address)</p></div><div class="c"><h3>Contact</h3><p>Table booking on WhatsApp</p></div></div></div></section>
+</main>
+<footer><div class="w">In a real website, the buttons open WhatsApp or a call. Names, prices and details here are made up. Made by AJ Growth Labs.</div></footer>
+</body>
+</html>

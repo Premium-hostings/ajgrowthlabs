@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website for your shop | AJ Growth Labs</title>
+<meta name="claude:search" content="Landing page of AJ Growth Labs for local shop owners across India who want a simple website. It offers three fixed-price website packages, sample websites for a sweet shop, a clinic and a restaurant, and a WhatsApp button to start a chat. The page switches between English and Hindi. Similar to a freelance web designer page for small businesses.">
+<meta name="description" content="Professional websites for local shops across India. Fixed prices, WhatsApp enquiries, Google Maps and Google listing setup. Available in Hindi and English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235cc7d0'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%23101a2e'%3EAJ%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f0;--surface:#ffffff;--text:#1d2433;--muted:#566074;--accent:#0e7c86;--on-accent:#ffffff;--wa:#128c4a;--on-wa:#ffffff;--border:#e6dccb;--soft:#f3ece0;--navy:#101a2e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--surface:#18213a;--text:#eef1f7;--muted:#b0b9cb;--accent:#5cc7d0;--on-accent:#0b1222;--wa:#25d366;--on-wa:#07210f;--border:#2b3858;--soft:#1e2946;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--surface:#18213a;--text:#eef1f7;--muted:#b0b9cb;--accent:#5cc7d0;--on-accent:#0b1222;--wa:#25d366;--on-wa:#07210f;--border:#2b3858;--soft:#1e2946;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 Inter,"Noto Sans Devanagari",system-ui,Arial,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",Inter,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.15;margin:0}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3{line-height:1.3}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hd{border-bottom:1px solid var(--border)}
+.hdin{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:19px;text-decoration:none}
+.nav{display:flex;gap:22px;font-size:15px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.tools{display:flex;align-items:center;gap:10px}
+.tog{display:inline-flex;border:1px solid var(--border);border-radius:30px;padding:3px;background:var(--surface)}
+.tog button{border:0;background:transparent;color:var(--muted);font:600 13.5px Inter,"Noto Sans Devanagari",Arial,sans-serif;padding:6px 13px;border-radius:24px;cursor:pointer}
+.tog button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn.wa{background:var(--wa);color:var(--on-wa)}
+.btn.s{background:transparent;border:1.5px solid var(--accent);color:var(--text)}
+.btn.sm{padding:9px 16px;font-size:14.5px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+.heroG{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:48px 0 56px}
+.hero h1{font-size:clamp(32px,5.2vw,52px);letter-spacing:-1px}
+.hero .sub{font-size:18px;color:var(--muted);margin:18px 0 26px;max-width:540px}
+.bt{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:5px 13px;font-size:14px;color:var(--muted)}
+.phone{justify-self:center;width:250px;border:8px solid var(--navy);border-radius:32px;background:#fff7e8;color:#3b1d0c;overflow:hidden;box-shadow:0 18px 40px rgba(16,26,46,.25)}
+.phone .top{background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff;padding:26px 16px 18px}
+.phone .top b{font:700 19px "Space Grotesk",Arial,sans-serif;display:block}
+.phone .top small{font-size:12.5px;opacity:.95}
+.phone .pb{display:flex;gap:6px;padding:12px 12px 4px}
+.phone .pb span{flex:1;text-align:center;font-size:12px;font-weight:600;border:1px solid #e8c98f;border-radius:8px;padding:7px 2px;background:#fff}
+.phone .pb .g{background:#128c4a;color:#fff;border-color:#128c4a}
+.phone .it{display:flex;justify-content:space-between;padding:9px 16px;border-bottom:1px solid #f0dcb8;font-size:13px}
+section{padding:60px 0}
+section h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.5px;margin-bottom:10px}
+.lead{color:var(--muted);max-width:660px;margin:0 0 28px}
+.alt{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.alt .card{background:var(--bg)}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.ic{font-size:26px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.step{counter-increment:s}
+.step::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;margin-bottom:10px}
+.step h3{font-size:18px;margin-bottom:4px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+#pkG{padding-top:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.pk{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+.pk.f{border:2px solid var(--accent);box-shadow:0 10px 26px rgba(14,124,134,.2)}
+.pk .ty{position:absolute;top:-16px;left:22px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;line-height:1;padding:8px 16px;border-radius:20px}
+.pk h3{font-size:22px}
+.pk .bs{color:var(--muted);font-size:14.5px;margin:4px 0 14px}
+.pk .pr{font-family:"Space Grotesk",Arial,sans-serif;font-size:34px;font-weight:700;line-height:1.1}
+.pk .pr small{font:500 14px Inter,"Noto Sans Devanagari",Arial,sans-serif;color:var(--muted)}
+.pk .tm{color:var(--muted);font-size:14.5px;margin:6px 0 14px}
+.pk ul{margin:0 0 14px;padding-left:18px;font-size:15px}
+.pk li{margin-bottom:6px}
+.pk .go2{margin-top:auto;padding-top:10px}
+.pk .go2 .btn{width:100%}
+.note{margin-top:20px;color:var(--muted);font-size:14.5px}
+.mock{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:14px}
+.mock .bar{height:16px;background:#e5e7eb;display:flex;gap:4px;align-items:center;padding-left:8px}
+.mock .bar i{width:6px;height:6px;border-radius:50%;background:#9ca3af}
+.mock .hero2{height:78px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.mock .ln{height:7px;border-radius:4px;background:#e5e7eb;margin:8px 10px 0}
+.mock .ln.s{width:60%}
+.m1{--c1:#f59e0b;--c2:#9a3412}.m2{--c1:#2dd4bf;--c2:#0e7490}.m3{--c1:#7c2d12;--c2:#1c1917}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.card a.lk{display:inline-block;margin-top:10px;font-weight:600;color:var(--accent)}
+.fq details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.fq summary{cursor:pointer;font-weight:600}
+.fq p{margin:10px 0 0;color:var(--muted)}
+.about{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+.about img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid var(--accent)}
+.cta{background:var(--navy);color:#f1f5fa;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#c9d3e3;max-width:540px;margin:0 auto 24px}
+.cta .btn.s{border-color:#5cc7d0;color:#e8f9fb;margin-left:8px}
+footer{padding:24px 0 90px;color:var(--muted);font-size:14px;text-align:center}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.28);border-radius:30px;padding:13px 18px}
+.fab svg{width:22px;height:22px}
+@media (max-width:780px){
+.heroG,.about{grid-template-columns:1fr}
+.hdin{flex-wrap:wrap}
+.nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:20px;padding-bottom:4px}
+.hd .btn.sm{display:none}
+.heroG{padding:26px 0 40px;gap:26px}
+.hero .sub{font-size:16.5px}
+.bt .btn{width:100%}
+section{padding:42px 0}
+.about img{width:150px;height:150px}
+.cta .btn{width:100%;margin:6px 0}
+.cta .btn.s{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap hdin">
+<a class="logo" href="#top" aria-label="AJ Growth Labs"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5cc7d0"/><path d="M20 7a13 13 0 1 1-12.4 9" fill="none" stroke="#101a2e" stroke-width="3" stroke-linecap="round"/><circle cx="7.6" cy="16" r="2.6" fill="#101a2e"/><text x="20" y="25" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="12.5" fill="#101a2e">AJ</text></svg><span>AJ Growth Labs</span></a>
+<nav class="nav" aria-label="Main"><a href="#how" data-i="n_how">How it works</a><a href="#packages" data-i="n_pk">Packages</a><a href="#samples" data-i="n_sm">Samples</a><a href="#faq" data-i="n_faq">FAQ</a></nav>
+<div class="tools"><div class="tog" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="hi" aria-pressed="false">हिन्दी</button></div><a class="btn wa sm" data-wa="general" data-track="whatsapp_click" data-loc="header" href="https://wa.me/918960440328" target="_blank" rel="noopener" data-i="h_wa">WhatsApp us</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap heroG">
+<div>
+<h1 data-i="h1">A professional website for your shop, ready in about a week</h1>
+<p class="sub" data-i="sub">Be found on Google, get customer enquiries on WhatsApp, and look trusted before anyone walks in. Fixed price, no surprises, and fully online across India.</p>
+<div class="bt"><a class="btn wa" data-wa="general" data-track="whatsapp_click" data-loc="hero" href="https://wa.me/918960440328" target="_blank" rel="noopener" data-i="b_wa">Chat on WhatsApp</a><a class="btn s" href="#packages" data-i="b_pk">See packages</a></div>
+<div class="chips"><span data-i="t1">Fixed price</span><span data-i="t2">You own your website and domain</span><span data-i="t3">Online service across India</span></div>
+</div>
+<div class="phone" aria-hidden="true"><div class="top"><b>Meetha Ghar Sweets</b><small>Open now, until 10 pm</small></div><div class="pb"><span>Call</span><span class="g">WhatsApp</span><span>Directions</span></div><div class="it"><span>Kaju Katli</span><b>₹900/kg</b></div><div class="it"><span>Motichoor Ladoo</span><b>₹480/kg</b></div><div class="it"><span>Rasmalai</span><b>₹60</b></div><div class="it"><span>Festival boxes</span><b>View</b></div></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2 data-i="prob_h">Sound familiar?</h2>
+<div class="grid" style="margin-top:20px">
+<div class="card"><div class="ic">🔎</div><h3 data-i="p1t">Customers can’t find you on Google</h3><p data-i="p1d">People search “sweet shop near me” and choose whoever shows up.</p></div>
+<div class="card"><div class="ic">📞</div><h3 data-i="p2t">The same questions all day</h3><p data-i="p2d">Timings, prices, location. A website answers these so you can focus on customers.</p></div>
+<div class="card"><div class="ic">⭐</div><h3 data-i="p3t">Others look more professional</h3><p data-i="p3d">A clean website builds trust before customers even visit.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2 data-i="get_h">What you get</h2>
+<div class="grid" id="feat" style="margin-top:20px"></div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+<h2 data-i="how_h">How it works</h2>
+<div class="steps" id="steps" style="margin-top:22px"></div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+<h2 data-i="pk_h">Packages and prices</h2>
+<p class="lead" data-i="pk_lead">Fixed starting prices, so you know the cost before we begin. The final price depends on your needs. Taxes are extra.</p>
+<div class="grid" id="pkG"></div>
+<p class="note" data-i="pk_note">The domain name (about ₹800–1,200 a year) is paid by you and stays in your name.</p>
+</div></section>
+
+<section class="alt" id="samples"><div class="wrap">
+<h2 data-i="sm_h">Sample websites</h2>
+<p class="lead" data-i="sm_lead">Examples of what your shop’s website can look like. These are samples for imaginary businesses, in English.</p>
+<div class="grid" id="smG"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2 data-i="for_h">Made for local businesses</h2>
+<div class="chips" id="forC" style="margin-top:16px"></div>
+</div></section>
+
+<section class="alt fq" id="faq"><div class="wrap">
+<h2 data-i="faq_h" style="margin-bottom:20px">Questions shop owners ask</h2>
+<div id="faqL"></div>
+</div></section>
+
+<section><div class="wrap about">
+<img src="images/aman.jpg" width="200" height="200" alt="Aman Jain, founder of AJ Growth Labs" loading="lazy">
+<div><h2 data-i="about_h">Who will build your website</h2>
+<p class="lead" style="margin:0" data-i="about_p">I am Aman Jain, an IIT Kanpur graduate with 11+ years in operations, product and growth. I build simple, honest websites for local businesses and explain everything in plain language.</p></div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2 data-i="cta_h">Let’s talk about your shop</h2>
+<p data-i="cta_p">Send a message on WhatsApp. I reply personally, and the first chat is free.</p>
+<a class="btn wa" data-wa="general" data-track="whatsapp_click" data-loc="footer" href="https://wa.me/918960440328" target="_blank" rel="noopener" data-i="b_wa">Chat on WhatsApp</a><a class="btn s" href="../" data-i="cta_link">Are you a startup? See consulting services</a>
+</div></section>
+</main>
+<footer><div class="wrap" data-i="foot">© 2026 AJ Growth Labs. Online service across India.</div></footer>
+<a class="btn wa fab" data-wa="general" data-track="whatsapp_click" data-loc="floating" href="https://wa.me/918960440328" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="currentColor"/></svg><span data-i="b_wa_s">WhatsApp</span></a>
+
+<script>
+/* LANGUAGE AND CONTENT: Hindi text for fixed elements is in T.hi. Packages, FAQ, steps, features, samples and chips are in the lists below, each with en and hi. */
+const WA="918960440328",GA_ID="G-WTMV77V2DV";
+const T={hi:{n_how:"कैसे काम करता है",n_pk:"पैकेज",n_sm:"सैंपल",n_faq:"सवाल-जवाब",h_wa:"WhatsApp करें",
+h1:"आपकी दुकान के लिए प्रोफ़ेशनल वेबसाइट, लगभग एक हफ़्ते में तैयार",
+sub:"गूगल पर दिखें, ग्राहकों की पूछताछ सीधे WhatsApp पर पाएँ, और दुकान पर आने से पहले ही भरोसा जीतें। तय कीमत, कोई छुपा खर्च नहीं, और पूरे भारत में ऑनलाइन सेवा।",
+b_wa:"WhatsApp पर बात करें",b_wa_s:"WhatsApp",b_pk:"पैकेज देखें",t1:"तय कीमत",t2:"वेबसाइट और डोमेन आपके नाम",t3:"पूरे भारत में ऑनलाइन सेवा",
+prob_h:"क्या आपके साथ भी ऐसा होता है?",p1t:"ग्राहक आपको गूगल पर ढूँढ नहीं पाते",p1d:"लोग “मेरे पास मिठाई की दुकान” खोजते हैं और वही चुनते हैं जो दिखती है।",
+p2t:"दिन भर वही सवाल",p2d:"समय, दाम, पता। वेबसाइट ये जवाब दे देती है ताकि आप ग्राहकों पर ध्यान दें।",
+p3t:"दूसरे ज़्यादा प्रोफ़ेशनल दिखते हैं",p3d:"साफ़-सुथरी वेबसाइट ग्राहक के आने से पहले ही भरोसा बनाती है।",
+get_h:"आपको क्या मिलेगा",how_h:"यह कैसे होता है",pk_h:"पैकेज और कीमतें",
+pk_lead:"शुरुआती कीमतें तय हैं, ताकि काम शुरू करने से पहले आपको खर्च पता रहे। अंतिम कीमत आपकी ज़रूरत पर निर्भर करती है। टैक्स अलग से।",
+pk_note:"डोमेन नाम का खर्च (लगभग ₹800–1,200 प्रति वर्ष) आप देते हैं और वह आपके नाम रहता है।",
+sm_h:"सैंपल वेबसाइट",sm_lead:"आपकी दुकान की वेबसाइट कैसी दिख सकती है, इसके उदाहरण। ये काल्पनिक व्यवसायों के सैंपल हैं और अंग्रेज़ी में हैं।",
+for_h:"स्थानीय व्यवसायों के लिए",faq_h:"दुकानदार अक्सर क्या पूछते हैं",about_h:"आपकी वेबसाइट कौन बनाएगा",
+about_p:"मैं अमन जैन हूँ, IIT कानपुर से पढ़ा हुआ, ऑपरेशंस, प्रोडक्ट और ग्रोथ में 11+ साल के अनुभव के साथ। मैं स्थानीय व्यवसायों के लिए सरल और ईमानदार वेबसाइट बनाता हूँ और सब कुछ आसान भाषा में समझाता हूँ।",
+cta_h:"आइए आपकी दुकान की बात करें",cta_p:"WhatsApp पर संदेश भेजिए। मैं खुद जवाब देता हूँ और पहली बातचीत मुफ़्त है।",
+cta_link:"स्टार्टअप हैं? कंसल्टिंग सेवाएँ देखें",foot:"© 2026 AJ Growth Labs। पूरे भारत में ऑनलाइन सेवा।"}};
+const FEAT=[
+{ic:"📱",en:["Mobile-friendly website","Looks great and loads fast on any phone."],hi:["मोबाइल पर बढ़िया चलने वाली वेबसाइट","किसी भी फ़ोन पर सुंदर दिखती है और तेज़ खुलती है।"]},
+{ic:"🗺️",en:["Google Maps and listing","Customers find your shop, timings and directions easily."],hi:["गूगल मैप्स और लिस्टिंग","ग्राहकों को दुकान, समय और रास्ता आसानी से मिलता है।"]},
+{ic:"💬",en:["WhatsApp and call buttons","One tap and the customer is talking to you."],hi:["WhatsApp और कॉल बटन","एक टैप में ग्राहक आपसे बात कर सकता है।"]},
+{ic:"🛍️",en:["Product or service list","Show what you sell, with prices if you like."],hi:["प्रोडक्ट या सेवाओं की सूची","जो बेचते हैं वह दिखाइए, चाहें तो दाम के साथ।"]},
+{ic:"🖼️",en:["Photo gallery","Show your shop, your products and your work."],hi:["फ़ोटो गैलरी","अपनी दुकान, प्रोडक्ट और काम की तस्वीरें दिखाइए।"]},
+{ic:"📈",en:["Basic Google search setup","Helps people nearby find you when they search."],hi:["गूगल सर्च की बेसिक सेटिंग","आसपास के लोग खोजें तो आप दिखें, इसमें मदद मिलती है।"]}];
+const STEPS=[
+{en:["Free 15-minute chat","Tell me about your shop and what you need."],hi:["15 मिनट की मुफ़्त बातचीत","अपनी दुकान और ज़रूरत के बारे में बताइए।"]},
+{en:["Send photos and details","Share your logo, photos and price list on WhatsApp."],hi:["फ़ोटो और जानकारी भेजिए","लोगो, फ़ोटो और रेट लिस्ट WhatsApp पर भेजिए।"]},
+{en:["I build, you review","You see a preview and tell me what to change."],hi:["मैं बनाता हूँ, आप देखिए","आप प्रीव्यू देखकर बदलाव बताइए।"]},
+{en:["Go live and training","Your site goes live and I show you how to manage it."],hi:["लाइव और ट्रेनिंग","वेबसाइट लाइव होती है और मैं उसे चलाना सिखाता हूँ।"]}];
+const PK=[
+{id:"starter",price:"7,999",name:{en:"Starter",hi:"स्टार्टर"},best:{en:"One clean page to get started online.",hi:"ऑनलाइन शुरुआत के लिए एक साफ़ पेज।"},time:{en:"Ready in about 5 days",hi:"लगभग 5 दिन में तैयार"},
+inc:[{en:"Mobile-friendly single-page website",hi:"मोबाइल-फ्रेंडली एक पेज की वेबसाइट"},{en:"WhatsApp and call buttons",hi:"WhatsApp और कॉल बटन"},{en:"Google Maps location and timings",hi:"गूगल मैप्स लोकेशन और खुलने का समय"},{en:"Photo gallery, up to 8 photos",hi:"फ़ोटो गैलरी, 8 फ़ोटो तक"},{en:"1 round of changes",hi:"बदलाव का 1 राउंड"}]},
+{id:"business",price:"14,999",f:1,flag:{en:"Best value",hi:"सबसे बढ़िया वैल्यू"},name:{en:"Business",hi:"बिज़नेस"},best:{en:"A complete site with catalogue and Google listing.",hi:"कैटलॉग और गूगल लिस्टिंग के साथ पूरी वेबसाइट।"},time:{en:"Ready in 7–10 days",hi:"7–10 दिन में तैयार"},
+inc:[{en:"Up to 5 pages",hi:"5 पेज तक"},{en:"Catalogue of up to 30 items, each with a WhatsApp enquiry button",hi:"30 आइटम तक का कैटलॉग, हर आइटम पर WhatsApp पूछताछ बटन"},{en:"Google Business Profile setup",hi:"गूगल बिज़नेस प्रोफ़ाइल सेटअप"},{en:"Basic Google search setup",hi:"गूगल सर्च की बेसिक सेटिंग"},{en:"2 rounds of changes and 30 days free support",hi:"बदलाव के 2 राउंड और 30 दिन मुफ़्त सपोर्ट"}]},
+{id:"growth",price:"24,999",name:{en:"Growth",hi:"ग्रोथ"},best:{en:"For shops that want enquiries and bookings handled online.",hi:"उन दुकानों के लिए जो पूछताछ और बुकिंग ऑनलाइन संभालना चाहती हैं।"},time:{en:"Ready in 2–3 weeks",hi:"2–3 हफ़्ते में तैयार"},
+inc:[{en:"Everything in Business",hi:"बिज़नेस पैकेज की सभी चीज़ें"},{en:"Up to 10 pages",hi:"10 पेज तक"},{en:"Enquiry or booking form that saves to Google Sheets and alerts you",hi:"पूछताछ या बुकिंग फ़ॉर्म, जो Google Sheets में सेव होता है और आपको अलर्ट भेजता है"},{en:"Hindi and English language toggle",hi:"हिंदी और अंग्रेज़ी भाषा बदलने का बटन"},{en:"Simple visitor report",hi:"आसान विज़िटर रिपोर्ट"},{en:"60 days support and a training video",hi:"60 दिन सपोर्ट और ट्रेनिंग वीडियो"}]}];
+const SM=[
+{k:"sweets",m:"m1",en:["Sweet shop","Menu, festival boxes and timings."],hi:["मिठाई की दुकान","मेन्यू, त्योहार के बॉक्स और समय।"]},
+{k:"clinic",m:"m2",en:["Clinic","Services, doctor details and appointments."],hi:["क्लिनिक","सेवाएँ, डॉक्टर की जानकारी और अपॉइंटमेंट।"]},
+{k:"restaurant",m:"m3",en:["Restaurant","Menu, table booking and location."],hi:["रेस्टोरेंट","मेन्यू, टेबल बुकिंग और लोकेशन।"]}];
+const FOR=[{en:"Sweet shops",hi:"मिठाई की दुकानें"},{en:"Clinics",hi:"क्लिनिक"},{en:"Restaurants",hi:"रेस्टोरेंट"},{en:"Salons",hi:"सैलून"},{en:"Boutiques",hi:"बुटीक"},{en:"Electronics shops",hi:"इलेक्ट्रॉनिक्स की दुकानें"},{en:"Hardware stores",hi:"हार्डवेयर की दुकानें"},{en:"Coaching centres",hi:"कोचिंग सेंटर"}];
+const FAQ=[
+{en:["How long does it take?","Starter takes about 5 days and Business 7–10 days, once I have your photos and details."],hi:["कितना समय लगता है?","आपकी फ़ोटो और जानकारी मिलने के बाद स्टार्टर में लगभग 5 दिन और बिज़नेस में 7–10 दिन लगते हैं।"]},
+{en:["Do I own the website?","Yes. The domain and website are in your name, and I hand over everything at the end."],hi:["क्या वेबसाइट मेरी अपनी होगी?","हाँ। डोमेन और वेबसाइट आपके नाम रहते हैं और अंत में मैं सब कुछ आपको सौंप देता हूँ।"]},
+{en:["Is there a monthly fee?","No monthly fee for the website. You only renew the domain, about ₹800–1,200 a year. An optional care plan from ₹999 a month covers small updates, if you want it."],hi:["क्या हर महीने की फ़ीस है?","वेबसाइट की कोई मासिक फ़ीस नहीं है। सिर्फ़ डोमेन का नवीनीकरण होता है, लगभग ₹800–1,200 प्रति वर्ष। चाहें तो ₹999 प्रति माह से शुरू होने वाला केयर प्लान ले सकते हैं, जिसमें छोटे बदलाव शामिल हैं।"]},
+{en:["I am outside Delhi. Can you still help?","Yes. Everything happens online through WhatsApp and video calls, for shops anywhere in India."],hi:["मैं दिल्ली से बाहर हूँ। क्या आप फिर भी मदद करेंगे?","हाँ। सब कुछ WhatsApp और वीडियो कॉल से ऑनलाइन होता है, पूरे भारत की दुकानों के लिए।"]},
+{en:["What if I want changes later?","Small changes are covered during the support period. After that, I charge a small fixed amount, or you can take the care plan."],hi:["बाद में बदलाव करवाने हों तो?","सपोर्ट अवधि में छोटे बदलाव शामिल हैं। उसके बाद मैं एक छोटी तय रकम लेता हूँ, या आप केयर प्लान ले सकते हैं।"]},
+{en:["How do I pay?","50% to start and 50% when the website goes live."],hi:["भुगतान कैसे करना है?","काम शुरू करते समय 50% और वेबसाइट लाइव होने पर 50%।"]}];
+let lang="en";
+const tx=function(o){return o[lang]||o.en;};
+function waUrl(msg){return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg);}
+function msgGen(){return lang==="hi"?"नमस्ते अमन, मैंने दुकानों के लिए आपकी वेबसाइट सेवा देखी। मैं अपनी दुकान की वेबसाइट के बारे में बात करना चाहता/चाहती हूँ।":"Hi Aman, I saw your website service for shops. I would like to talk about a website for my shop.";}
+function msgPk(p){return lang==="hi"?"नमस्ते अमन, मुझे अपनी दुकान के लिए "+p.name.hi+" पैकेज (₹"+p.price+" से) में रुचि है।":"Hi Aman, I am interested in the "+p.name.en+" package (from ₹"+p.price+") for my shop.";}
+function render(){
+  document.getElementById("feat").innerHTML=FEAT.map(function(f){return '<div class="card"><div class="ic">'+f.ic+'</div><h3>'+tx(f)[0]+'</h3><p>'+tx(f)[1]+'</p></div>';}).join("");
+  document.getElementById("steps").innerHTML=STEPS.map(function(s){return '<div class="step"><h3>'+tx(s)[0]+'</h3><p>'+tx(s)[1]+'</p></div>';}).join("");
+  document.getElementById("pkG").innerHTML=PK.map(function(p){
+    var price=lang==="hi"?'₹'+p.price+'<small> से</small>':'<small>from </small>₹'+p.price;
+    return '<div class="pk'+(p.f?' f':'')+'">'+(p.f?'<div class="ty">'+tx(p.flag)+'</div>':'')+'<h3>'+tx(p.name)+'</h3><div class="bs">'+tx(p.best)+'</div><div class="pr">'+price+'</div><div class="tm">'+tx(p.time)+'</div><ul>'+p.inc.map(function(i){return '<li>'+tx(i)+'</li>';}).join("")+'</ul><div class="go2"><a class="btn wa" href="'+waUrl(msgPk(p))+'" target="_blank" rel="noopener" data-track="package_click" data-p="'+p.id+'">'+(lang==="hi"?"इस पैकेज के बारे में पूछें":"Ask about this package")+'</a></div></div>';
+  }).join("");
+  document.getElementById("smG").innerHTML=SM.map(function(s){return '<div class="card"><div class="mock '+s.m+'"><div class="bar"><i></i><i></i><i></i></div><div class="hero2"></div><div class="ln"></div><div class="ln s"></div><div style="height:10px"></div></div><div class="tag">'+(lang==="hi"?"सैंपल":"Sample")+'</div><h3>'+tx(s)[0]+'</h3><p>'+tx(s)[1]+'</p><a class="lk" href="samples/'+s.k+'.html" target="_blank" rel="noopener" data-track="sample_click" data-p="'+s.k+'">'+(lang==="hi"?"सैंपल देखें":"View sample")+'</a></div>';}).join("");
+  document.getElementById("forC").innerHTML=FOR.map(function(f){return '<span>'+tx(f)+'</span>';}).join("");
+  document.getElementById("faqL").innerHTML=FAQ.map(function(q){return '<details><summary>'+tx(q)[0]+'</summary><p>'+tx(q)[1]+'</p></details>';}).join("");
+}
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(function(e){
+    if(e.dataset.en===undefined){e.dataset.en=e.innerHTML;}
+    e.innerHTML=(l==="hi"&&T.hi[e.dataset.i])?T.hi[e.dataset.i]:e.dataset.en;
+  });
+  render();
+  document.querySelectorAll("[data-wa=general]").forEach(function(a){a.href=waUrl(msgGen());});
+  document.querySelectorAll(".tog button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l));});
+  try{localStorage.setItem("lang",l);}catch(e){}
+}
+var saved=null;try{saved=localStorage.getItem("lang");}catch(e){}
+setLang(saved||((navigator.language||"").toLowerCase().indexOf("hi")===0?"hi":"en"));
+document.querySelectorAll(".tog button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l);track("language_toggle",{language:b.dataset.l});});});
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+function track(n,p){gtag("event",n,p||{});}
+(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);gtag("js",new Date());gtag("config",GA_ID,{anonymize_ip:true});})();
+document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-track]");if(!a){return;}
+  track(a.getAttribute("data-track"),{location:a.getAttribute("data-loc")||"",item:a.getAttribute("data-p")||"",language:lang});
+});
+</script>
+</body>
+</html>
