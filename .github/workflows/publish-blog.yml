@@ -1,0 +1,40 @@
+name: Publish blog
+
+# Runs when you press "Run workflow" on GitHub, or when you use
+# Blog > Publish site in your Google Sheet.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-blog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build blog pages
+        run: node scripts/build-blog.mjs
+      - name: Save changes
+        run: |
+          git config user.name "AJ Growth Labs bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add blog index.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "Publish blog"
+            git push
+          fi
+      - name: Ask GitHub Pages to rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on its own."
