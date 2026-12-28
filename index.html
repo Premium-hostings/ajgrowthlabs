@@ -158,12 +158,19 @@ footer{padding:22px 0}}
 .fl{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-bottom:12px}
 .fl a{color:var(--muted)}
 footer .wrap{padding-bottom:6px}
+.bpost{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--text)}
+.bpost:hover{border-color:var(--accent)}
+.bpost .im{aspect-ratio:16/9;background:linear-gradient(135deg,#0e7c86,#101a2e);display:flex;align-items:center;justify-content:center;color:#fff;font:700 26px "Space Grotesk",Arial,sans-serif}
+.bpost .im img{width:100%;height:100%;object-fit:cover;display:block}
+.bpost .bd{padding:16px 18px 18px}
+.bpost h3{font-size:18px;margin-bottom:6px}
+.bpost p{margin:0;color:var(--muted);font-size:14.5px}
 </style>
 </head>
 <body>
 <header class="hero">
 <div class="wrap">
-<nav class="nav" aria-label="Main"><a class="logo" href="#top" aria-label="AJ Growth Labs, home"><svg class="mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5cc7d0"/><path d="M20 7a13 13 0 1 1-12.4 9" fill="none" stroke="#101a2e" stroke-width="3" stroke-linecap="round"/><circle cx="7.6" cy="16" r="2.6" fill="#101a2e"/><text x="20" y="25" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="12.5" fill="#101a2e">AJ</text></svg><span>AJ Growth Labs</span></a><div><a class="lk" href="#services">Services</a><a class="lk" href="#process">How I work</a><a class="lk" href="#packages">Packages</a><a class="lk" href="#featured">Featured work</a><a class="lk" href="#record">Track record</a><a class="lk" href="shops/">For shops</a><a class="lk" href="#contact">Contact</a></div></nav>
+<nav class="nav" aria-label="Main"><a class="logo" href="#top" aria-label="AJ Growth Labs, home"><svg class="mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5cc7d0"/><path d="M20 7a13 13 0 1 1-12.4 9" fill="none" stroke="#101a2e" stroke-width="3" stroke-linecap="round"/><circle cx="7.6" cy="16" r="2.6" fill="#101a2e"/><text x="20" y="25" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="12.5" fill="#101a2e">AJ</text></svg><span>AJ Growth Labs</span></a><div><a class="lk" href="#services">Services</a><a class="lk" href="#process">How I work</a><a class="lk" href="#packages">Packages</a><a class="lk" href="#featured">Featured work</a><a class="lk" href="#record">Track record</a><a class="lk" href="blog/">Blog</a><a class="lk" href="shops/">For shops</a><a class="lk" href="#contact">Contact</a></div></nav>
 <div class="heroGrid" id="top">
 <div>
 <h1>Growth you can measure, systems that keep running</h1>
@@ -245,6 +252,8 @@ footer .wrap{padding-bottom:6px}
 </div>
 </div></section>
 
+<!-- BLOG-LATEST-START --><!-- BLOG-LATEST-END -->
+
 <section class="cta" id="contact"><div class="wrap">
 <h2>Let’s talk about your numbers</h2>
 <p>Send a short note about your business and your biggest growth or operations problem. I reply to every message personally.</p>
@@ -253,7 +262,7 @@ footer .wrap{padding-bottom:6px}
 <div id="copyMsg" role="status" aria-live="polite" style="min-height:24px;margin-top:10px;color:#c9d3e3;font-size:14px"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><nav class="fl" aria-label="Footer"><a href="#top">Home</a><a href="shops/">Websites for local shops</a><a href="shops/hi/" hreflang="hi" lang="hi">दुकानों के लिए वेबसाइट (हिन्दी)</a><a href="https://www.linkedin.com/in/aman-jain-a8b91046/">LinkedIn</a></nav><div>© 2026 AJ Growth Labs. Based in Delhi, India. Working with clients worldwide.</div></div></footer>
+<footer><div class="wrap"><nav class="fl" aria-label="Footer"><a href="#top">Home</a><a href="blog/">Blog</a><a href="shops/">Websites for local shops</a><a href="shops/hi/" hreflang="hi" lang="hi">दुकानों के लिए वेबसाइट (हिन्दी)</a><a href="https://www.linkedin.com/in/aman-jain-a8b91046/">LinkedIn</a></nav><div>© 2026 AJ Growth Labs. Based in Delhi, India. Working with clients worldwide.</div></div></footer>
 <script>
 /* Upgrades the drawn preview to a real screenshot when the image file exists in the images folder. */
 document.querySelectorAll(".th[data-img]").forEach(function(t){var i=new Image();i.onload=function(){t.className="th ph";t.innerHTML="";i.alt=t.getAttribute("data-alt");i.width=1200;i.height=675;i.loading="lazy";t.appendChild(i);};i.src=t.getAttribute("data-img");});
