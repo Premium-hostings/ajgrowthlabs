@@ -1,0 +1,32 @@
+{
+  "siteUrl": "https://ajgrowthlabs.in",
+  "apiUrl": "https://script.google.com/macros/s/AKfycbyjq_QO7Fwepi7mgI5YC55baqEnyjxLe6W9yKNlXOQq1s6UnVOF2y06B6RnMni3toDm/exec",
+  "gaId": "G-WTMV77V2DV",
+  "brandName": "AJ Growth Labs",
+  "authorName": "Aman Jain",
+  "authorBio": "IIT Kanpur graduate with 11+ years in operations, product and growth. Founder of AJ Growth Labs, helping startups and local businesses grow with practical systems.",
+  "authorImage": "/shops/images/aman.jpg",
+  "linkedin": "https://www.linkedin.com/in/aman-jain-a8b91046/",
+  "blogIntro": "Practical notes on product, growth, support automation and dashboards, and on getting a local business online.",
+  "blogDescription": "Practical notes on product, growth, support automation, dashboards, and building a website for a local shop in India, from AJ Growth Labs.",
+  "categories": {
+    "Local business": {
+      "title": "Want a website for your shop?",
+      "text": "Fixed prices, WhatsApp enquiries and Google listing setup, in Hindi and English.",
+      "label": "See the shop website packages",
+      "url": "/shops/"
+    },
+    "default": {
+      "title": "Need help with growth or operations?",
+      "text": "Monetization, referral growth, support automation and dashboards, built hands-on.",
+      "label": "Talk to AJ Growth Labs",
+      "url": "/#contact"
+    }
+  },
+  "staticPages": [
+    { "path": "/", "priority": "1.0" },
+    { "path": "/blog/", "priority": "0.8" },
+    { "path": "/shops/", "priority": "0.9", "alternates": { "en": "/shops/", "hi": "/shops/hi/", "x-default": "/shops/" } },
+    { "path": "/shops/hi/", "priority": "0.9", "alternates": { "en": "/shops/", "hi": "/shops/hi/", "x-default": "/shops/" } }
+  ]
+}
