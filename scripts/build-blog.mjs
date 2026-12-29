@@ -198,6 +198,12 @@ for (const a of list) {
     write(`${dir}/image-${n}.${ext}`, Buffer.from(b64, 'base64'));
     return `<img src="/blog/${a.slug}/image-${n}.${ext}"${rest} loading="lazy">`;
   });
+  for (const m of [...html.matchAll(/<img src="(https?:\/\/[^"]+)"([^>]*)>/g)]) {
+    n++;
+    const name = await download(m[1].replace(/&amp;/g, '&'), `${dir}/image-${n}`);
+    html = html.replace(m[0], name ? `<img src="/blog/${a.slug}/${name}"${m[2]} loading="lazy">` : '');
+    if (!name) console.warn(`  A picture in "${a.title}" could not be loaded, so it was left out: ${m[1].slice(0, 70)}`);
+  }
   html = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+="[^"]*"/gi, '');
   const used = new Set();
   html = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (m, lvl, inner) => {
