@@ -24,6 +24,7 @@
     }
   },
   "staticPages": [
+    { "path": "/students/", "priority": "0.9", "lastmod": "2026-12-30" },
     { "path": "/", "priority": "1.0" },
     { "path": "/blog/", "priority": "0.8" },
     { "path": "/shops/", "priority": "0.9", "alternates": { "en": "/shops/", "hi": "/shops/hi/", "x-default": "/shops/" } },
