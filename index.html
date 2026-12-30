@@ -166,6 +166,96 @@ footer .wrap{padding-bottom:6px}
 .bpost h3{font-size:18px;margin-bottom:6px}
 .bpost p{margin:0;color:var(--muted);font-size:14.5px}
 </style>
+<style>
+/* ===== MOBILE COMPACT LAYOUT (phones only; desktop is unchanged) ===== */
+.mb,.proof,.sticky,.more-pk{display:none}
+.ax{all:unset;cursor:default}
+@media (max-width:780px){
+.ax{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;box-sizing:border-box;min-height:44px;cursor:pointer}
+.ax::after{content:"+";color:var(--accent);font:700 20px Inter,Arial,sans-serif}
+.ax[aria-expanded="true"]::after{content:"\2212"}
+.ax:focus-visible{outline:3px solid #f2b84b}
+.ac:not(.open)>:not(.hd){display:none!important}
+section{padding:28px 0}
+section h2{font-size:23px}
+.lead{font-size:14.5px;margin-bottom:14px}
+/* menu */
+.m .nav{padding-bottom:10px}
+.m .mb{display:block;background:transparent;color:#fff;border:1px solid #34476b;border-radius:8px;font:600 14px Inter,Arial,sans-serif;padding:9px 12px;cursor:pointer}
+.m .nav .logo{font-size:18px}
+.m .nav>div{display:none}
+.m .nav.on>div{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;overflow:visible}
+.m .nav.on a.lk{padding:10px 0}
+/* hero + proof */
+.heroGrid{padding:8px 0 22px;gap:0}
+.hero p.sub{font-size:15.5px;margin:12px 0 18px}
+.hbtns{gap:4px}
+.hbtns .btn.s{border:0;padding:10px;margin:0;font-size:14.5px}
+.pills,.loop{display:none}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;padding:12px 8px;background:var(--surface);border-bottom:1px solid var(--border);font-size:11.5px;line-height:1.35;color:var(--muted)}
+.proof b{display:block;font:700 16px "Space Grotesk",Arial,sans-serif;color:var(--accent)}
+/* order: services, work, packages, record, process, about, blog, contact */
+main{display:flex;flex-direction:column}
+#services{order:1}#featured{order:2}#packages{order:3}#record{order:4;background:var(--surface);border-top:1px solid var(--border)}#process{order:5;background:var(--bg)}.abt{order:6}#blog{order:7}#contact{order:8}
+/* services: 2-column tiles */
+#services .grid{grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+#services .svc{padding:6px 10px;border-left-width:1px;border-top:3px solid var(--accent);min-width:0}
+#services .svc.open{grid-column:1/-1;padding-bottom:12px}
+#services .svc h3{font-size:14px;margin:0}
+/* featured: small rows */
+#featured .grid{gap:10px}
+#featured .fc{display:grid;grid-template-columns:96px 1fr;align-items:center}
+#featured .fc .th,#featured .fc .th.ph{border:0;padding:0;height:100%;background:var(--soft);display:flex;align-items:center}
+#featured .fc .th.ph img{height:100%;aspect-ratio:auto;object-position:left top}
+#featured .fc .bd{padding:12px;gap:4px}
+#featured .fc h3{font-size:15px}
+#featured .fc p,#featured .fc .tg{display:none}
+#featured .fc .go{font-size:13px;padding:0}
+/* packages */
+.tog{margin-bottom:6px}
+#pkGrid{gap:12px}
+.pk{padding:18px 16px 4px}
+.pk .bs{margin:4px 0 12px}
+.pk .pr,.pk .pr .inr,.pk .pr .usd{font-size:30px}
+.pk .tm{margin:6px 0 0}
+.pk>.go2{order:1;margin-top:0;padding-top:14px}
+.pk .fb{margin-top:8px;font-size:12.5px}
+.m .more-pk{order:2;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:12px;background:transparent;border:0;border-top:1px solid var(--border);color:var(--accent);font:600 14.5px Inter,Arial,sans-serif;cursor:pointer}
+.more-pk::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.more-pk[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+.pk>ul,.pk>.no{order:3}
+.pk>ul{margin-top:4px}
+.pk>.no:last-of-type{margin-bottom:14px}
+.m .pk:not(.open)>ul,.m .pk:not(.open)>.no{display:none}
+/* record + process */
+.rec{display:block;padding:4px 0}
+.rec b{display:block;font-size:17px}
+.rec p{padding-bottom:10px;font-size:14.5px}
+.steps{gap:0;grid-template-columns:1fr}
+.step{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;padding:3px 0}
+.step::before{margin:0}
+.step h3{margin:0;font-size:16px}
+.step p{grid-column:2}
+/* about + blog */
+.abt{padding:24px 0 0;border-bottom:0;background:var(--bg)}
+.abt .about{gap:0}
+.abt .about>div,#blog .wrap{border-bottom:1px solid var(--border)}
+.abt h2,#blog h2{font-size:17px;margin:0;padding:4px 0}
+.abt p:last-child,.abt ul{margin-bottom:14px}
+#blog{padding:0 0 24px;background:var(--bg)}
+#blog .wrap{padding:0;margin:0 22px}
+#blog .wrap.open{padding-bottom:16px}
+/* contact + sticky button */
+.cta{padding:32px 0}
+.cta .acts{flex-direction:row;gap:8px}
+.cta .acts .btn{width:auto;flex:1 1 40%;padding:11px 8px;font-size:14.5px}
+.cta .acts #sendMail{flex-basis:100%}
+.sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);transition:transform .2s,visibility .2s}
+.sticky .btn{display:block;text-align:center;padding:11px}
+.sticky.off{transform:translateY(100%);visibility:hidden}
+footer{padding-bottom:80px}
+}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -303,7 +393,7 @@ const GTM_ID=""; /* Optional Tag Manager container ID. Keep it empty while GA_ID
     else if(a.href&&a.href.indexOf("linkedin.com")>-1){track("linkedin_click");}
   });
   var cb=document.getElementById("copyBtn"),msg=document.getElementById("copyMsg"),em="aman@ajgrowthlabs.in";
-  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("mailTxt"));var s=window.getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Address selected. Press Ctrl+C or Cmd+C to copy.";}
+  function sel(){if(oldCopy(em)){msg.textContent="Email address copied.";return;}var r=document.createRange();r.selectNodeContents(document.getElementById("mailTxt"));var s=window.getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Address selected. Press Ctrl+C or Cmd+C to copy.";}
   cb.addEventListener("click",function(){
     track("email_copy");
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(em).then(function(){msg.textContent="Email address copied.";},sel);}else{sel();}
@@ -318,10 +408,17 @@ function mBody(label){var L=["Hi Aman,","","I found AJ Growth Labs through your 
 function mailto(pkg,label){return "mailto:"+TO+"?subject="+encodeURIComponent(mSub(pkg))+"&body="+encodeURIComponent(mBody(label));}
 function gmailUrl(pkg,label){return "https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(TO)+"&su="+encodeURIComponent(mSub(pkg))+"&body="+encodeURIComponent(mBody(label));}
 function outlookUrl(pkg,label){return "https://outlook.live.com/mail/0/deeplink/compose?to="+encodeURIComponent(TO)+"&subject="+encodeURIComponent(mSub(pkg))+"&body="+encodeURIComponent(mBody(label));}
+/* Backup copy method for browsers that block the newer clipboard feature. */
+function oldCopy(text){
+  var t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  document.body.appendChild(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,text.length);
+  var done=false;try{done=document.execCommand("copy");}catch(e){}
+  document.body.removeChild(t);return done;
+}
 function copyAddr(host){
   var m=host.querySelector(".cm");if(!m){m=document.createElement("div");m.className="cm";m.setAttribute("role","status");host.appendChild(m);}
   function ok(){m.textContent="Copied: "+TO;}
-  function manual(){m.textContent="Please copy this address: "+TO;}
+  function manual(){if(oldCopy(TO)){ok();}else{m.textContent="Please copy this address: "+TO;}}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TO).then(ok,manual);}else{manual();}
   if(window.track){window.track("email_copy");}
 }
@@ -346,6 +443,48 @@ document.getElementById("gmailLink").href=gmailUrl();
   grid.querySelectorAll(".cp").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();copyAddr(a.parentNode);});});
   grid.querySelectorAll("[data-pkg]").forEach(function(b){b.addEventListener("click",function(){if(window.track){window.track("package_click",{package:b.getAttribute("data-pkg")});}});});
   apply();
+})();
+</script>
+<script>
+/* MOBILE COMPACT LAYOUT: adds the menu button, tap-to-open rows and the sticky call button. */
+(function(){
+  var d=document,q=function(s){return Array.prototype.slice.call(d.querySelectorAll(s));};
+  var mq=window.matchMedia("(max-width:780px)"),heads=[];
+  function el(tag,cls,html){var e=d.createElement(tag);e.className=cls;if(html){e.innerHTML=html;}return e;}
+  d.documentElement.classList.add("m");
+  var nav=d.querySelector(".nav"),mb=el("button","mb","\u2630 Menu");mb.type="button";mb.setAttribute("aria-expanded","false");nav.insertBefore(mb,nav.lastElementChild);
+  function menu(o){nav.classList.toggle("on",o);mb.setAttribute("aria-expanded",String(o));}
+  mb.addEventListener("click",function(){menu(!nav.classList.contains("on"));});
+  q(".nav a.lk").forEach(function(a){a.addEventListener("click",function(){menu(false);});});
+  d.querySelector("header").insertAdjacentElement("afterend",el("div","proof","<div><b>800K+</b>users scaled</div><div><b>11+</b>years experience</div><div><b>IIT K</b>Dept. Rank 1</div><div><b>ISO 9001</b>Lead Auditor</div>"));
+  function acc(box,head,open){
+    if(!box||!head){return;}
+    var b=el("button","ax");b.type="button";
+    while(head.firstChild){b.appendChild(head.firstChild);}
+    head.appendChild(b);head.classList.add("hd");box.classList.add("ac");
+    function set(o){box.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o));}
+    set(!!open);b.addEventListener("click",function(){set(!box.classList.contains("open"));});
+    heads.push(b);
+  }
+  q("#services .svc").forEach(function(c){acc(c,c.querySelector("h3"));});
+  q("#record .rec").forEach(function(c,i){acc(c,c.querySelector("b"),i===0);});
+  q("#process .step").forEach(function(c){acc(c,c.querySelector("h3"));});
+  var about=d.querySelector(".about");
+  if(about){about.parentNode.classList.add("abt");q(".about>div").forEach(function(c){acc(c,c.querySelector("h2"));});}
+  var blog=d.querySelector("#blog .wrap");if(blog){acc(blog,blog.querySelector("h2"));}
+  q(".pk").forEach(function(p){
+    var b=el("button","more-pk");b.type="button";
+    function set(o){p.classList.toggle("open",o);b.textContent=o?"Hide details":"What\u2019s included";b.setAttribute("aria-expanded",String(o));}
+    set(p.classList.contains("f"));
+    p.querySelector(".go2").insertAdjacentElement("afterend",b);
+    b.addEventListener("click",function(){set(!p.classList.contains("open"));});
+  });
+  function size(){heads.forEach(function(b){b.disabled=!mq.matches;});}
+  size();if(mq.addEventListener){mq.addEventListener("change",size);}
+  var bar=el("div","sticky off",'<a class="btn p" href="#contact" data-evt="cta_sticky_call">Book a free intro call</a>');d.body.appendChild(bar);
+  var hero=d.querySelector(".hbtns"),end=d.getElementById("contact");
+  function check(){var h=hero.getBoundingClientRect(),c=end.getBoundingClientRect();bar.classList.toggle("off",h.bottom>0||(c.top<window.innerHeight&&c.bottom>0));}
+  window.addEventListener("scroll",check,{passive:true});window.addEventListener("resize",check);check();
 })();
 </script>
 </body>
