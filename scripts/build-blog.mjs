@@ -94,7 +94,7 @@ ${(o.ld || []).map((j) => `<script type="application/ld+json">${ld(j)}</script>`
 <body>`;
 }
 const header = (cur) => `<header class="top"><div class="wrap"><nav class="nav" aria-label="Main"><a class="logo" href="/" aria-label="${esc(cfg.brandName)}, home">${LOGO}<span>${esc(cfg.brandName)}</span></a><div class="l"><a href="/">Home</a><a href="/blog/"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/shops/">For shops</a><a href="/#contact">Contact</a></div></nav>`;
-const footer = `<footer><div class="wrap"><nav class="fl" aria-label="Footer"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/shops/">Websites for local shops</a><a href="/shops/hi/" hreflang="hi" lang="hi">दुकानों के लिए वेबसाइट (हिन्दी)</a><a href="/blog/feed.xml">RSS</a><a href="${cfg.linkedin}">LinkedIn</a></nav><div>© ${new Date().getFullYear()} ${esc(cfg.brandName)}. Based in Delhi, India.</div></div></footer>`;
+const footer = `<footer><div class="wrap"><details class="xl"><summary>Explore all pages</summary><nav class="fl" aria-label="Footer"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/shops/">Websites for local shops</a><a href="/shops/hi/" hreflang="hi" lang="hi">दुकानों के लिए वेबसाइट (हिन्दी)</a><a href="/blog/feed.xml">RSS</a><a href="${cfg.linkedin}">LinkedIn</a><a href="/students/">Student mentoring</a></nav></details><div>© ${new Date().getFullYear()} ${esc(cfg.brandName)}. Based in Delhi, India.</div></div></footer>`;
 
 const CSS = `:root{--bg:#f6f9fa;--surface:#ffffff;--text:#14213d;--muted:#4a5568;--accent:#0e7c86;--on-accent:#ffffff;--border:#d6e1e6;--soft:#e6f2f4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1222;--surface:#141f38;--text:#e8ecf4;--muted:#aab4c6;--accent:#5cc7d0;--on-accent:#0b1222;--border:#27385c;--soft:#1a2a4a;color-scheme:dark}}
@@ -168,7 +168,7 @@ main{padding:34px 0 60px;min-height:50vh}
 .cta p{margin:0 0 16px;color:#c9d3e3}
 .cta a{display:inline-block;background:#5cc7d0;color:#0b1222;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:10px}
 .more h2{font-size:24px;margin-bottom:16px}
-footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--border)}
+.xl{margin-bottom:12px}.xl summary{cursor:pointer;font-weight:600;padding:10px}footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--border)}
 .fl{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-bottom:10px}
 .fl a{color:var(--muted)}
 @media (max-width:640px){.nav{flex-wrap:wrap}.nav .l{width:100%;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding-bottom:6px}.nav .l a{margin-left:0}.band{padding:14px 0 30px}.body{font-size:17px}.body h2{font-size:24px}main{padding-top:24px}.author{flex-direction:column;align-items:flex-start}}
