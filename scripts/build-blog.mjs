@@ -93,7 +93,7 @@ ${(o.ld || []).map((j) => `<script type="application/ld+json">${ld(j)}</script>`
 </head>
 <body>`;
 }
-const header = (cur) => `<header class="top"><div class="wrap"><nav class="nav" aria-label="Main"><a class="logo" href="/" aria-label="${esc(cfg.brandName)}, home">${LOGO}<span>${esc(cfg.brandName)}</span></a><div class="l"><a href="/">Home</a><a href="/blog/"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/shops/">For shops</a><a href="/#contact">Contact</a></div></nav>`;
+const header = (cur) => `<header class="top" id="top"><div class="wrap"><nav class="nav" aria-label="Main"><a class="logo" href="/" aria-label="${esc(cfg.brandName)}, home">${LOGO}<span>${esc(cfg.brandName)}</span></a><div class="l"><a href="${cur === 'blog' ? '#top' : '/'}">Home</a><a href="/blog/"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/shops/">For shops</a><a href="${cur === 'blog' ? '#contact' : '/#contact'}">Contact</a></div></nav>`;
 const footer = `<footer><div class="wrap"><details class="xl"><summary>Explore all pages</summary><nav class="fl" aria-label="Footer"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/shops/">Websites for local shops</a><a href="/shops/hi/" hreflang="hi" lang="hi">दुकानों के लिए वेबसाइट (हिन्दी)</a><a href="/blog/feed.xml">RSS</a><a href="${cfg.linkedin}">LinkedIn</a><a href="/students/">Student mentoring</a></nav></details><div>© ${new Date().getFullYear()} ${esc(cfg.brandName)}. Based in Delhi, India.</div></div></footer>`;
 
 const CSS = `:root{--bg:#f6f9fa;--surface:#ffffff;--text:#14213d;--muted:#4a5568;--accent:#0e7c86;--on-accent:#ffffff;--border:#d6e1e6;--soft:#e6f2f4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -304,6 +304,18 @@ function card(a) {
   return `<a class="card" href="/blog/${a.slug}/" data-cat="${esc(a.category)}"><div class="im">${a.cover ? `<img src="${a.cover}" alt="" width="1200" height="675" loading="lazy">` : 'AJ'}</div><div class="bd">${a.category ? `<span class="cat">${esc(a.category)}</span>` : ''}<h3>${esc(a.title)}</h3>${a.summary ? `<p>${esc(a.summary)}</p>` : ''}<div class="meta">${[fmt(a.published), a.mins + ' min read'].filter(Boolean).join(' | ')}</div></div></a>`;
 }
 
+/* contact section on the blog page */
+const TALK = `<section class="talk" id="contact"><div class="wrap">
+<h2>Let’s talk</h2>
+<p>Whether you run a startup, own a local shop or are a student looking for guidance, send a short note. I reply to every message personally.</p>
+<div class="em">aman@ajgrowthlabs.in</div>
+<div class="acts"><a class="p" href="https://calendly.com/aman-ajgrowthlabs/30min" target="_blank" rel="noopener" data-evt="cta_book_contact">Book a free intro call</a><a class="dk" href="https://mail.google.com/mail/?view=cm&fs=1&to=aman%40ajgrowthlabs.in&su=Enquiry%20from%20AJ%20Growth%20Labs%20blog" target="_blank" rel="noopener" data-evt="gmail_click">Write in Gmail</a><a class="mo" href="mailto:aman@ajgrowthlabs.in?subject=Enquiry%20from%20AJ%20Growth%20Labs%20blog" data-evt="email_send">Send email</a><button type="button" id="copyBtn" data-evt="email_copy">Copy email</button><a href="https://www.linkedin.com/in/aman-jain-a8b91046/" data-evt="linkedin_click">Connect on LinkedIn</a></div>
+<div class="alt2">Email app not opening? <span class="dk"><a href="https://outlook.live.com/mail/0/deeplink/compose?to=aman%40ajgrowthlabs.in&subject=Enquiry%20from%20AJ%20Growth%20Labs%20blog" target="_blank" rel="noopener">Write in Outlook</a> or copy</span><span class="mo">Copy</span> the address above.</div>
+<div id="copyMsg" role="status"></div>
+</div></section>
+<style>html{scroll-behavior:smooth}.talk{background:#101a2e;color:#f1f5fa;text-align:center;padding:56px 0}.talk h2{color:#fff;font-size:clamp(26px,3.6vw,36px);margin:0 0 12px}.talk p{color:#c9d3e3;max-width:640px;margin:0 auto 24px}.talk .em{font-size:clamp(20px,3vw,28px);font-weight:700;margin-bottom:22px;overflow-wrap:anywhere}.talk .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.talk .acts a,.talk .acts button{font:600 16px/1.6 Inter,system-ui,Arial,sans-serif;padding:12px 22px;border-radius:8px;border:1.5px solid #5cc7d0;background:none;color:#e8f9fb;text-decoration:none;cursor:pointer}.talk .acts a.p{background:#5cc7d0;color:#0b1222}.talk .alt2{margin-top:18px;font-size:14px;color:#c9d3e3}.talk .alt2 a{color:#fff}.talk #copyMsg{min-height:24px;margin-top:8px;font-size:14px;color:#c9d3e3}@media (min-width:781px){.talk .mo,.talk .acts .mo{display:none}}@media (max-width:780px){.talk .dk,.talk .acts .dk{display:none}.talk .acts a,.talk .acts button{flex:1 1 40%}.talk .acts .p,.talk .acts .mo{flex-basis:100%}}</style>
+<script>(function(){var m=document.getElementById("copyMsg"),e="aman@ajgrowthlabs.in";document.getElementById("copyBtn").addEventListener("click",function(){function no(){m.textContent="Please copy this address: "+e;}if(navigator.clipboard){navigator.clipboard.writeText(e).then(function(){m.textContent="Email address copied.";},no);}else{no();}});document.querySelectorAll("#contact [data-evt]").forEach(function(a){a.addEventListener("click",function(){if(window.gtag){gtag("event",a.getAttribute("data-evt"));}});});})();</script>`;
+
 /* blog home */
 {
   const url = `${SITE}/blog/`;
@@ -318,6 +330,7 @@ ${header('blog')}<div class="band"><h1>Blog</h1><p>${esc(cfg.blogIntro)}</p></di
 ${cats.length > 1 ? `<div class="chips" role="group" aria-label="Filter by topic"><button type="button" data-c="" aria-pressed="true">All</button>${cats.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>` : ''}
 ${posts.length ? `<div class="grid" id="g">${posts.map(card).join('')}</div>` : '<div class="empty"><h2>No articles yet</h2><p>The first articles are on their way. Please check back soon.</p></div>'}
 </div></main>
+${TALK}
 ${footer}
 <script>document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".chips button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});var c=b.getAttribute("data-c");document.querySelectorAll("#g .card").forEach(function(k){k.style.display=(!c||k.getAttribute("data-cat")===c)?"":"none";});});});</script>
 ${GA}
