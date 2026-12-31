@@ -10,17 +10,29 @@
   "blogIntro": "Practical notes on product, growth, support automation and dashboards, and on getting a local business online.",
   "blogDescription": "Practical notes on product, growth, support automation, dashboards, and building a website for a local shop in India, from AJ Growth Labs.",
   "categories": {
+    "Startups and growth": {
+      "title": "Need help with growth or operations?",
+      "text": "Monetization, referral growth, support automation and dashboards, built hands-on.",
+      "label": "Talk to AJ Growth Labs",
+      "url": "/#contact"
+    },
     "Local business": {
       "title": "Want a website for your shop?",
       "text": "Fixed prices, WhatsApp enquiries and Google listing setup, in Hindi and English.",
       "label": "See the shop website packages",
       "url": "/shops/"
     },
+    "Student mentoring": {
+      "title": "Want one-to-one guidance?",
+      "text": "Chess classes, student mentoring and college to corporate transition, all one-to-one.",
+      "label": "See student mentoring packages",
+      "url": "/students/#packages"
+    },
     "default": {
-      "title": "Need help with growth or operations?",
-      "text": "Monetization, referral growth, support automation and dashboards, built hands-on.",
-      "label": "Talk to AJ Growth Labs",
-      "url": "/#contact"
+      "title": "Want to read more?",
+      "text": "Practical notes for startups, shop owners and students.",
+      "label": "Read more articles",
+      "url": "/blog/"
     }
   },
   "staticPages": [
