@@ -259,7 +259,8 @@ footer{padding-bottom:80px}
 </style>
 <style>.xl{margin-bottom:12px}.xl summary{cursor:pointer;font-weight:600;padding:10px}.xl .fl{margin-top:8px}</style>
 <style>@media (min-width:781px){.about{grid-template-columns:1fr}.about>div:first-child{display:grid;grid-template-columns:180px 1fr;grid-template-rows:auto auto 1fr;column-gap:32px;align-items:start}.about>div:first-child>*{grid-column:2}.about>div:first-child>.me{grid-column:1;grid-row:1/span 3;width:180px;height:180px;margin:0}}</style>
-<style>.me{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 0 14px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style></head>
+<style>.me{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 0 14px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
+<style>@media (min-width:781px){.cta .mo,.cta .acts .btn.mo{display:none}}@media (max-width:780px){.cta .dk,.cta .acts .btn.dk{display:none}}</style></head>
 <body>
 <header class="hero">
 <div class="wrap">
@@ -358,8 +359,8 @@ footer{padding-bottom:80px}
 <section class="cta" id="contact"><div class="wrap">
 <h2>Let’s talk about your numbers</h2>
 <p>Send a short note about your business and your biggest growth or operations problem. I reply to every message personally.</p>
-<div class="mail" id="mailTxt">aman@ajgrowthlabs.in</div><div class="acts"><a class="btn p" href="https://calendly.com/aman-ajgrowthlabs/30min" target="_blank" rel="noopener" data-evt="cta_book_contact">Book a free intro call</a><a class="btn s" id="sendMail" href="mailto:aman@ajgrowthlabs.in?subject=Enquiry%20from%20AJ%20Growth%20Labs%20website" data-evt="email_send">Send email</a><button class="btn s" id="copyBtn" type="button">Copy email</button><a class="btn s" href="https://www.linkedin.com/in/aman-jain-a8b91046/">Connect on LinkedIn</a></div>
-<div class="alt2">Email app not opening? <a id="gmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=aman@ajgrowthlabs.in" target="_blank" rel="noopener">Write in Gmail</a>, <a id="outlookLink" href="https://outlook.live.com/mail/0/deeplink/compose?to=aman@ajgrowthlabs.in" target="_blank" rel="noopener">write in Outlook</a> or copy the address above.</div>
+<div class="mail" id="mailTxt">aman@ajgrowthlabs.in</div><div class="acts"><a class="btn p" href="https://calendly.com/aman-ajgrowthlabs/30min" target="_blank" rel="noopener" data-evt="cta_book_contact">Book a free intro call</a><a class="btn s dk" id="gmailBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=aman@ajgrowthlabs.in" target="_blank" rel="noopener" data-evt="gmail_click">Write in Gmail</a><a class="btn s mo" id="sendMail" href="mailto:aman@ajgrowthlabs.in?subject=Enquiry%20from%20AJ%20Growth%20Labs%20website" data-evt="email_send">Send email</a><button class="btn s" id="copyBtn" type="button">Copy email</button><a class="btn s" href="https://www.linkedin.com/in/aman-jain-a8b91046/">Connect on LinkedIn</a></div>
+<div class="alt2">Email app not opening? <span class="dk"><a id="outlookLink" href="https://outlook.live.com/mail/0/deeplink/compose?to=aman@ajgrowthlabs.in" target="_blank" rel="noopener">Write in Outlook</a> or copy</span><span class="mo">Copy</span> the address above.</div>
 <div id="copyMsg" role="status" aria-live="polite" style="min-height:24px;margin-top:10px;color:#c9d3e3;font-size:14px"></div>
 </div></section>
 </main>
@@ -428,7 +429,7 @@ function copyAddr(host){
 }
 document.getElementById("outlookLink").href=outlookUrl();
 document.getElementById("sendMail").href=mailto();
-document.getElementById("gmailLink").href=gmailUrl();
+document.getElementById("gmailBtn").href=gmailUrl();
 </script>
 <script>
 /* Currency toggle and email links for the package cards. Prices are written in the HTML so search engines can read them. */
