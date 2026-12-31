@@ -258,7 +258,7 @@ footer{padding-bottom:80px}
 }
 </style>
 <style>.xl{margin-bottom:12px}.xl summary{cursor:pointer;font-weight:600;padding:10px}.xl .fl{margin-top:8px}</style>
-<style>@media (min-width:781px){.about .me{float:right;margin:4px 0 12px 22px;shape-outside:circle(50%);shape-margin:16px}}</style>  
+<style>@media (min-width:781px){.about{grid-template-columns:1fr}.about>div:first-child{display:grid;grid-template-columns:180px 1fr;grid-template-rows:auto auto 1fr;column-gap:32px;align-items:start}.about>div:first-child>*{grid-column:2}.about>div:first-child>.me{grid-column:1;grid-row:1/span 3;width:180px;height:180px;margin:0}}</style>
 <style>.me{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 0 14px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style></head>
 <body>
 <header class="hero">
