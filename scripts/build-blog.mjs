@@ -368,7 +368,7 @@ const sections = [
   { file: 'shops/index.html', category: 'Local business', wrap: 'wrap', heading: 'Articles for shop owners' },
   { file: 'students/index.html', category: 'Student mentoring', wrap: 'w', heading: 'Articles for students' }
 ];
-const sectionCss = '<style>.rp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.rp a{display:flex;flex-direction:column;background:#fff;color:#14213d;border:1px solid #d6e1e6;border-radius:10px;overflow:hidden;text-decoration:none}.rp img{width:100%;aspect-ratio:16/9;object-fit:cover}.rp b{display:block;padding:12px 14px;line-height:1.4}@media(max-width:600px){.rp{grid-template-columns:1fr;gap:8px}.rp a{flex-direction:row;align-items:center}.rp img{width:96px;height:72px;aspect-ratio:auto;flex:none}.rp b{font-size:14px;padding:8px 12px}}</style>';
+const sectionCss = '<style>.rp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.rp a{display:flex;flex-direction:column;background:#fff;color:#14213d;border:1px solid #d6e1e6;border-radius:10px;overflow:hidden;text-decoration:none}.rp img{width:100%;aspect-ratio:16/9;object-fit:cover}.rp b{display:block;padding:12px 14px;line-height:1.4}@media(max-width:600px){.rp{grid-template-columns:1fr;gap:8px}.rp a{flex-direction:row;align-items:center}.rp img{width:96px;height:72px;aspect-ratio:auto;flex:none}.rp b{font-size:14px;padding:8px 12px}}</style>';
 for (const sec of sections) {
   if (!fs.existsSync(sec.file)) continue;
   const page = fs.readFileSync(sec.file, 'utf8');
