@@ -238,10 +238,12 @@ for (const a of list) {
 }
 
 // related articles and pages
+const isKnown = (c) => c !== 'default' && Object.hasOwn(cfg.categories, c);
 for (const p of posts) {
+  if (!isKnown(p.category)) console.warn(`  Check the Category of "${p.title}" in your Sheet: "${p.category || ''}" is not one of the known names, so it shows only on the blog page.`);
   const url = `${SITE}/blog/${p.slug}/`;
-  const cat = cfg.categories[p.category] || cfg.categories.default;
-  const more = posts.filter((x) => x.slug !== p.slug).sort((x, y) => (y.category === p.category) - (x.category === p.category)).slice(0, 3);
+  const cat = isKnown(p.category) ? cfg.categories[p.category] : cfg.categories.default;
+  const more = isKnown(p.category) ? posts.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3) : [];
   const title = p.seo_title || p.title;
   const image = p.cover ? SITE + p.cover : '';
   const ldArticle = {
@@ -347,11 +349,11 @@ if (fs.existsSync('index.html')) {
   let idx = fs.readFileSync('index.html', 'utf8');
   const re = /<!-- BLOG-LATEST-START -->[\s\S]*?<!-- BLOG-LATEST-END -->/;
   if (re.test(idx)) {
-    const latest = posts.slice(0, 3);
+    const latest = posts.filter((x) => x.category === 'Startups and growth').slice(0, 3);
     const block = latest.length ? `<!-- BLOG-LATEST-START -->
 <section id="blog"><div class="wrap">
 <h2>From the blog</h2>
-<p class="lead">Practical notes on product, growth, support automation and dashboards, and on getting a local business online.</p>
+<p class="lead">Practical notes on product, growth, support automation and dashboards.</p>
 <div class="grid">${latest.map((a) => `<a class="bpost" href="/blog/${a.slug}/"><div class="im">${a.cover ? `<img src="${a.cover}" alt="" width="1200" height="675" loading="lazy">` : 'AJ'}</div><div class="bd"><h3>${esc(a.title)}</h3>${a.summary ? `<p>${esc(a.summary)}</p>` : ''}</div></a>`).join('')}</div>
 <p style="margin-top:22px"><a class="btn p" href="/blog/" data-evt="blog_open">Read all articles</a></p>
 </div></section>
@@ -359,6 +361,29 @@ if (fs.existsSync('index.html')) {
     idx = idx.replace(re, () => block);
     fs.writeFileSync('index.html', idx);
   } else console.warn('index.html has no BLOG-LATEST markers, so the latest articles block was not updated.');
+}
+
+/* latest articles on the shops and students pages: each shows only its own category */
+const sections = [
+  { file: 'shops/index.html', category: 'Local business', wrap: 'wrap', heading: 'Articles for shop owners' },
+  { file: 'students/index.html', category: 'Student mentoring', wrap: 'w', heading: 'Articles for students' }
+];
+const sectionCss = '<style>.rp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.rp a{display:flex;flex-direction:column;background:#fff;color:#14213d;border:1px solid #d6e1e6;border-radius:10px;overflow:hidden;text-decoration:none}.rp img{width:100%;aspect-ratio:16/9;object-fit:cover}.rp b{display:block;padding:12px 14px;line-height:1.4}@media(max-width:600px){.rp{grid-template-columns:1fr;gap:8px}.rp a{flex-direction:row;align-items:center}.rp img{width:96px;height:72px;aspect-ratio:auto;flex:none}.rp b{font-size:14px;padding:8px 12px}}</style>';
+for (const sec of sections) {
+  if (!fs.existsSync(sec.file)) continue;
+  const page = fs.readFileSync(sec.file, 'utf8');
+  const re = /<!-- BLOG-LATEST-START -->[\s\S]*?<!-- BLOG-LATEST-END -->/;
+  if (!re.test(page)) { console.warn(`${sec.file} has no BLOG-LATEST markers, so its articles were not updated.`); continue; }
+  const latest = posts.filter((x) => x.category === sec.category).slice(0, 3);
+  const block = latest.length ? `<!-- BLOG-LATEST-START -->
+${sectionCss}
+<section id="articles"><div class="${sec.wrap}">
+<h2>${sec.heading}</h2>
+<div class="rp">${latest.map((a) => `<a href="/blog/${a.slug}/">${a.cover ? `<img src="${a.cover}" alt="" width="1200" height="675" loading="lazy">` : ''}<b>${esc(a.title)}</b></a>`).join('')}</div>
+<p style="margin:14px 0 0"><a href="/blog/">Read all articles</a></p>
+</div></section>
+<!-- BLOG-LATEST-END -->` : '<!-- BLOG-LATEST-START --><!-- BLOG-LATEST-END -->';
+  fs.writeFileSync(sec.file, page.replace(re, () => block));
 }
 
 /* remove pages of articles that are no longer published */
