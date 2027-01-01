@@ -193,7 +193,8 @@ for (const a of list) {
   const dir = `${OUT}/${a.slug}`;
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  let html = r.html || '';
+  /* Google Docs sends Hindi as codes like &#2349; so turn them back into letters */
+  let html = (r.html || '').replace(/&#(x[0-9a-f]+|\d+);/gi, (m, n) => { const c = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n); return c > 127 && c <= 0x10ffff ? String.fromCodePoint(c) : m; });
   let n = 0;
   html = html.replace(/<img src="data:(image\/(?:png|jpeg|gif|webp));base64,([^"]+)"([^>]*)>/g, (m, type, b64, rest) => {
     n++;
