@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "AJ Growth Labs bot"
           git config user.email "actions@users.noreply.github.com"
-          git add blog index.html sitemap.xml shops/index.html students/index.html
+          git add blog index.html sitemap.xml shops/index.html shops/hi/index.html students/index.html
           if git diff --cached --quiet; then
             echo "No changes to publish."
           else
