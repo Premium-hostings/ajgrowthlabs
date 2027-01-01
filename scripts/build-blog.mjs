@@ -56,6 +56,9 @@ async function download(url, base) {
   } catch { return null; }
 }
 
+/* an article counts as Hindi when its title is mostly in Devanagari script */
+const isHindi = (t) => (String(t).match(/[\u0900-\u097F]/g) || []).length > (String(t).match(/[A-Za-z]/g) || []).length;
+
 /* ---------- shared page parts ---------- */
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">';
 const ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235cc7d0'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%23101a2e'%3EAJ%3C/text%3E%3C/svg%3E">`;
@@ -65,7 +68,7 @@ const GA = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLa
 function head(o) {
   const img = o.image || `${SITE}/images/og-main.png`;
   return `<!doctype html>
-<html lang="en">
+<html lang="${o.lang || 'en'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -80,7 +83,7 @@ function head(o) {
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:url" content="${o.url}">
 <meta property="og:image" content="${img}">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="${o.lang === 'hi' ? 'hi_IN' : 'en_IN'}">
 ${o.published ? `<meta property="article:published_time" content="${o.published}">\n<meta property="article:modified_time" content="${o.modified || o.published}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(o.title)}">
 <meta name="twitter:description" content="${esc(o.desc)}">
@@ -257,7 +260,7 @@ for (const p of posts) {
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog/' }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] };
   const lds = [ldArticle, ldCrumbs];
   if (p.faq.length) lds.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-  const page = `${head({ title: title.includes(cfg.brandName) ? title : `${title} | ${cfg.brandName}`, desc: p.desc, url, image, type: 'article', published: p.published, modified: p.modified, ld: lds })}
+  const page = `${head({ title: title.includes(cfg.brandName) ? title : `${title} | ${cfg.brandName}`, desc: p.desc, url, image, type: 'article', lang: isHindi(p.title) ? 'hi' : 'en', published: p.published, modified: p.modified, ld: lds })}
 ${header('blog')}</div></header>
 <main><div class="wrap"><article class="art">
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › <span>${esc(p.title)}</span></nav>
@@ -378,7 +381,8 @@ if (fs.existsSync('index.html')) {
 
 /* latest articles on the shops and students pages: each shows only its own category */
 const sections = [
-  { file: 'shops/index.html', category: 'Local business', wrap: 'wrap', heading: 'Articles for shop owners' },
+  { file: 'shops/index.html', category: 'Local business', hindi: false, wrap: 'wrap', heading: 'Articles for shop owners' },
+  { file: 'shops/hi/index.html', category: 'Local business', hindi: true, wrap: 'wrap', heading: 'दुकानदारों के लिए लेख', more: 'सभी लेख पढ़ें' },
   { file: 'students/index.html', category: 'Student mentoring', wrap: 'w', heading: 'Articles for students' }
 ];
 const sectionCss = '<style>.rp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.rp a{display:flex;flex-direction:column;background:#fff;color:#14213d;border:1px solid #d6e1e6;border-radius:10px;overflow:hidden;text-decoration:none}.rp img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.rp b{display:block;padding:12px 14px;line-height:1.4}@media(max-width:600px){.rp{grid-template-columns:1fr;gap:8px}.rp a{flex-direction:row;align-items:center}.rp img{width:96px;height:72px;aspect-ratio:auto;flex:none}.rp b{font-size:14px;padding:8px 12px}}</style>';
@@ -387,13 +391,13 @@ for (const sec of sections) {
   const page = fs.readFileSync(sec.file, 'utf8');
   const re = /<!-- BLOG-LATEST-START -->[\s\S]*?<!-- BLOG-LATEST-END -->/;
   if (!re.test(page)) { console.warn(`${sec.file} has no BLOG-LATEST markers, so its articles were not updated.`); continue; }
-  const latest = posts.filter((x) => x.category === sec.category).slice(0, 3);
+  const latest = posts.filter((x) => x.category === sec.category && (sec.hindi === undefined || isHindi(x.title) === sec.hindi)).slice(0, 3);
   const block = latest.length ? `<!-- BLOG-LATEST-START -->
 ${sectionCss}
 <section id="articles"><div class="${sec.wrap}">
 <h2>${sec.heading}</h2>
 <div class="rp">${latest.map((a) => `<a href="/blog/${a.slug}/">${a.cover ? `<img src="${a.cover}" alt="" width="1200" height="675" loading="lazy">` : ''}<b>${esc(a.title)}</b></a>`).join('')}</div>
-<p style="margin:14px 0 0"><a href="/blog/">Read all articles</a></p>
+<p style="margin:14px 0 0"><a href="/blog/">${sec.more || 'Read all articles'}</a></p>
 </div></section>
 <!-- BLOG-LATEST-END -->` : '<!-- BLOG-LATEST-START --><!-- BLOG-LATEST-END -->';
   fs.writeFileSync(sec.file, page.replace(re, () => block));
