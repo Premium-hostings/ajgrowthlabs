@@ -304,7 +304,7 @@ ${GA}
 }
 
 function card(a) {
-  return `<a class="card" href="/blog/${a.slug}/" data-cat="${esc(a.category)}"><div class="im">${a.cover ? `<img src="${a.cover}" alt="" width="1200" height="675" loading="lazy">` : 'AJ'}</div><div class="bd">${a.category ? `<span class="cat">${esc(a.category)}</span>` : ''}<h3>${esc(a.title)}</h3>${a.summary ? `<p>${esc(a.summary)}</p>` : ''}<div class="meta">${[fmt(a.published), a.mins + ' min read'].filter(Boolean).join(' | ')}</div></div></a>`;
+  return `<a class="card" href="/blog/${a.slug}/" data-cat="${esc(a.category)}" data-lang="${isHindi(a.title) ? 'hi' : 'en'}"${isHindi(a.title) ? ' style="display:none"' : ''}><div class="im">${a.cover ? `<img src="${a.cover}" alt="" width="1200" height="675" loading="lazy">` : 'AJ'}</div><div class="bd">${a.category ? `<span class="cat">${esc(a.category)}</span>` : ''}<h3>${esc(a.title)}</h3>${a.summary ? `<p>${esc(a.summary)}</p>` : ''}<div class="meta">${[fmt(a.published), a.mins + ' min read'].filter(Boolean).join(' | ')}</div></div></a>`;
 }
 
 /* contact section on the blog page */
@@ -330,12 +330,22 @@ const TALK = `<section class="talk" id="contact"><div class="wrap">
   const page = `${head({ title: `Blog | ${cfg.brandName}`, desc: cfg.blogDescription, url, ld: lds })}
 ${header('blog')}<div class="band"><h1>Blog</h1><p>${esc(cfg.blogIntro)}</p></div></div></header>
 <main><div class="wrap">
-${cats.length > 1 ? `<div class="chips" role="group" aria-label="Filter by topic"><button type="button" data-c="" aria-pressed="true">All</button>${cats.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>` : ''}
+<div class="chips lang" role="group" aria-label="Filter by language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="hi" lang="hi" aria-pressed="false">हिन्दी</button></div>
+${cats.length > 1 ? `<div class="chips topics" role="group" aria-label="Filter by topic"><button type="button" data-c="" aria-pressed="true">All</button>${cats.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>` : ''}
 ${posts.length ? `<div class="grid" id="g">${posts.map(card).join('')}</div>` : '<div class="empty"><h2>No articles yet</h2><p>The first articles are on their way. Please check back soon.</p></div>'}
+<p id="none" hidden>No articles for this language and topic yet.</p>
 </div></main>
 ${TALK}
 ${footer}
-<script>document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".chips button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});var c=b.getAttribute("data-c");document.querySelectorAll("#g .card").forEach(function(k){k.style.display=(!c||k.getAttribute("data-cat")===c)?"":"none";});});});</script>
+<script>(function(){var lang=location.hash==="#hi"?"hi":"en",topic="";
+function all(q){return Array.prototype.slice.call(document.querySelectorAll(q));}
+function show(){var n=0;all("#g .card").forEach(function(k){var ok=k.getAttribute("data-lang")===lang&&(!topic||k.getAttribute("data-cat")===topic);k.style.display=ok?"":"none";if(ok){n++;}});
+all(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===lang));});
+all(".topics button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-c")===topic));});
+var e=document.getElementById("none");if(e){e.hidden=n>0||!document.getElementById("g");}}
+all(".lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.getAttribute("data-l");show();});});
+all(".topics button").forEach(function(b){b.addEventListener("click",function(){topic=b.getAttribute("data-c");show();});});
+show();})();</script>
 ${GA}
 </body>
 </html>
@@ -344,7 +354,7 @@ ${GA}
 }
 
 /* styles, feed, sitemap */
-write(`${OUT}/blog.css`, CSS);
+write(`${OUT}/blog.css`, CSS + '\n.chips.lang{margin-bottom:12px}\n');
 const rssDate = (d) => new Date(d || Date.now()).toUTCString();
 write(`${OUT}/feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>${esc(cfg.brandName)} blog</title><link>${SITE}/blog/</link><description>${esc(cfg.blogDescription)}</description><language>en-in</language>
@@ -397,7 +407,7 @@ ${sectionCss}
 <section id="articles"><div class="${sec.wrap}">
 <h2>${sec.heading}</h2>
 <div class="rp">${latest.map((a) => `<a href="/blog/${a.slug}/">${a.cover ? `<img src="${a.cover}" alt="" width="1200" height="675" loading="lazy">` : ''}<b>${esc(a.title)}</b></a>`).join('')}</div>
-<p style="margin:14px 0 0"><a href="/blog/">${sec.more || 'Read all articles'}</a></p>
+<p style="margin:14px 0 0"><a href="/blog/${sec.hindi ? '#hi' : ''}">${sec.more || 'Read all articles'}</a></p>
 </div></section>
 <!-- BLOG-LATEST-END -->` : '<!-- BLOG-LATEST-START --><!-- BLOG-LATEST-END -->';
   fs.writeFileSync(sec.file, page.replace(re, () => block));
